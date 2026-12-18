@@ -1,0 +1,335 @@
+/* AI Workshop decks: parts side by side (x), slides stacked inside each part (y).
+   Every slide fills the screen and snaps, so the page can be presented like a deck. */
+
+:root { --top: 120px; --rail: 160px; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+
+/* ---------- the grid ---------- */
+.track {
+  position: fixed; inset: 0;
+  display: flex; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar, .part::-webkit-scrollbar, .xnav::-webkit-scrollbar, .ynav::-webkit-scrollbar { display: none; }
+/* while a click or key moves us sideways, the script drives the scroll and snapping waits */
+.track.driving { scroll-snap-type: none; }
+
+.part {
+  position: relative;
+  flex: 0 0 100%; width: 100%; height: 100%;
+  overflow-x: hidden; overflow-y: auto;
+  /* sideways swipes pass through to the track; only the vertical bounce is stopped */
+  overscroll-behavior-x: auto; overscroll-behavior-y: none;
+  scroll-snap-type: y mandatory;
+  scroll-snap-align: start; scroll-snap-stop: always;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.panel {
+  position: relative; isolation: isolate; overflow: clip;
+  min-height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: var(--top) var(--pad-x) max(96px, 12vh);
+  scroll-snap-align: start; scroll-snap-stop: always;
+  background-color: var(--bg);
+}
+.in { position: relative; width: min(1080px, 100%); }
+.in.center, .center { text-align: center; }
+.split {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(40px, 6vw, 110px); align-items: center;
+}
+.list a { border-bottom: 2px solid var(--hi); }
+.list b { font-weight: 650; }
+.list h3 { font-size: clamp(1.08rem, 1.45vw, 1.4rem); }
+
+/* ---------- title slides: navy, with the blueprint ---------- */
+.opener { align-items: stretch; }
+.opener .in { width: min(1180px, 100%); margin: 0 auto; }
+.kicker { display: flex; flex-wrap: wrap; gap: .4em 1.1em; margin: 0 0 2rem; color: var(--hi); }
+.kicker span + span::before { content: "/"; margin-right: 1.1em; color: var(--mute); }
+.display {
+  margin: 0; max-width: 15ch;
+  font-family: var(--serif); font-weight: 400; font-size: clamp(3.4rem, 7.6vw, 7.8rem);
+  line-height: .98; letter-spacing: -.02em; text-wrap: balance;
+}
+.h2 + * { margin-top: 2.6rem; }
+
+/* ---------- top bar: the parts of this session (x) ---------- */
+.topfade { display: none; }
+.xnav {
+  position: fixed; z-index: 30; top: 24px; left: calc(var(--edge) + 56px); right: calc(var(--edge) + 56px);
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 28px), transparent);
+}
+.xnav .row { position: relative; display: flex; align-items: baseline; gap: 30px; width: max-content; margin: 0 auto; padding: 0 18px 10px; }
+.xnav .item {
+  padding: 6px 0; white-space: nowrap; color: var(--mute);
+  font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+  transition: color .35s;
+}
+.xnav .item .n { margin-right: .8em; color: var(--hi); }
+.xnav .item:hover, .xnav .item.on { color: var(--ink); }
+.xnav .item.lead { font-family: var(--serif); font-style: italic; font-size: 22px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.xnav .mark {
+  position: absolute; left: 0; bottom: 0; height: 2px; width: 1px;
+  background: var(--hi); transform-origin: 0 50%;
+  transform: translateX(var(--x, 0)) scaleX(var(--w, 0));
+}
+
+/* ---------- left rail: the slides of this part (y), as ticks ---------- */
+.ynav {
+  position: fixed; z-index: 20; left: var(--edge); top: 0; bottom: 0; width: var(--rail);
+  display: flex; flex-direction: column; justify-content: center; pointer-events: none;
+}
+.ynav ul { list-style: none; margin: 0; padding: 0; pointer-events: auto; transition: opacity .2s var(--ease), translate .2s var(--ease); }
+.ynav ul.swap { opacity: 0; translate: 0 6px; }
+.ynav a {
+  display: inline-flex; align-items: center; gap: 12px; padding: 6px 0; white-space: nowrap;
+  font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--mute); transition: color .3s;
+}
+.ynav a::before {
+  content: ""; flex: none; width: 10px; height: 1.5px; background: currentColor; opacity: .55;
+  transition: width .5s var(--snap), background-color .3s, opacity .3s;
+}
+.ynav a:hover { color: var(--ink); }
+.ynav a.on { color: var(--ink); }
+.ynav a.on::before { width: 22px; background: var(--hi); opacity: 1; }
+
+/* the corner controls, rail and bar turn light over a navy slide */
+.back, .mode, .xnav, .ynav { transition: color .35s; }
+.tone-navy .back, .tone-navy .mode, .tone-navy .xnav, .tone-navy .ynav, .tone-navy .pull {
+  --ink: #fff; --mute: #93a6cc; --hi: var(--houston); color: var(--ink);
+}
+
+/* ---------- pulling past the end of a part: a line fills along that edge ---------- */
+.pull {
+  position: fixed; left: 0; right: 0; z-index: 45; height: 3px; pointer-events: none;
+  background: var(--hi); transform-origin: 50% 50%; scale: var(--p, 0) 1;
+  transition: scale .35s var(--ease);
+}
+.pull.up { top: 0; }
+.pull.down { bottom: 0; }
+.pull.live { transition: none; }
+
+/* "next" at the foot of each part */
+.next {
+  position: absolute; left: 50%; bottom: max(26px, 4.5svh); translate: -50% 0;
+  display: flex; align-items: center; gap: 14px; padding: 8px 12px;
+  color: var(--mute); white-space: nowrap; transition: color .25s;
+}
+.next:hover { color: var(--ink); }
+.next .t { font-family: var(--serif); font-size: 22px; color: var(--ink); }
+.next svg { width: 18px; height: 18px; transition: translate .45s var(--snap); }
+.next:hover svg { translate: 4px 0; }
+
+/* ---------- pieces ---------- */
+/* today: minutes as a bar, then the list */
+.timebar { display: flex; gap: 4px; height: 42px; margin: 0 0 1.6rem; }
+.timebar a {
+  flex: var(--m) 1 0; min-width: 0;
+  display: flex; align-items: center; padding-left: 10px;
+  background: var(--big); border-top: 3px solid var(--hi);
+  font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink);
+  transition: background-color .25s;
+}
+.timebar a:hover { background: color-mix(in srgb, var(--hi) 24%, var(--bg)); }
+.agenda > li { grid-template-columns: 3.2rem minmax(0, 1fr) auto; padding: .85rem 0; }
+.agenda .min { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+.agenda a { border: 0; }
+
+/* the models */
+.names { display: flex; flex-wrap: wrap; gap: .1em .5em; margin: 2.4rem 0 0; padding: 0; list-style: none; font-family: var(--serif); font-size: clamp(2.8rem, 6.4vw, 6rem); line-height: 1.05; }
+.names li + li::before { content: "/"; margin-right: .5em; color: var(--hi); }
+
+/* the tool ladder: five steps that rise */
+.ladder {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 8px;
+  height: min(46vh, 380px); margin: 2.6rem 0 0; padding: 0; list-style: none; counter-reset: l;
+}
+.ladder li {
+  counter-increment: l;
+  height: calc(var(--i) * 20%); min-height: 70px;
+  display: flex; flex-direction: column; gap: .5rem;
+  padding: .85rem .95rem; background: var(--big); border-top: 3px solid var(--hi);
+}
+.ladder li::before { content: counter(l, decimal-leading-zero); font-family: var(--mono); font-size: 11px; color: var(--mute); }
+.ladder b { font-size: clamp(.9rem, 1.3vw, 1.1rem); font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+
+/* how it behaves */
+.traits { margin: 2.6rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); counter-reset: t; }
+.traits li { counter-increment: t; padding: 1.1rem 1.2rem 0 0; font-family: var(--serif); font-size: clamp(1.5rem, 2.2vw, 2.1rem); line-height: 1.1; }
+.traits li::before { content: counter(t, decimal-leading-zero); display: block; margin: 0 0 .8rem; font-family: var(--mono); font-size: 11px; color: var(--mute); }
+
+/* the five steps, with the loop back from verify */
+.steps { position: relative; margin: 3rem 0 0; padding: 0 0 64px; }
+.steps ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 0 1rem 0 0; }
+.steps li::before {
+  content: counter(s, decimal-leading-zero);
+  display: flex; align-items: center; gap: 10px; margin: 0 0 1.1rem;
+  font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--hi);
+}
+.steps li::after { content: ""; position: absolute; left: 34px; right: 14px; top: 8px; height: 1px; background: var(--line); }
+.steps li:last-child::after { display: none; }
+.steps b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3vw, 3rem); line-height: 1; letter-spacing: -.01em; }
+/* the loop: down from the last step, back along the bottom, up into the first (arrowhead) */
+.steps .loop {
+  position: absolute; left: 5px; width: 80%; bottom: 4px; height: 30px;
+  border: 1.5px solid var(--hi); border-top: 0;
+}
+.steps .loop::before {
+  content: ""; position: absolute; left: -5.5px; top: -2px; width: 8px; height: 8px;
+  border: solid var(--hi); border-width: 1.5px 0 0 1.5px; rotate: 45deg;
+}
+
+/* prompts: step labels down the left, the words on the right */
+.prompts { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); margin: 2.6rem 0 0; align-items: start; }
+.prompt { margin: 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.prompt.detailed { border-top: 3px solid var(--hi); }
+.prompt .label { margin: 0 0 1rem; }
+.prompt > p { margin: 0; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.45; color: var(--text); }
+.prompt dl { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); gap: .85rem 0; margin: 0; }
+.prompt dt { padding-top: .3rem; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--mute); }
+.prompt dt i { font-style: normal; margin-right: .6em; color: var(--hi); }
+.prompt dd { margin: 0; font-size: clamp(1.02rem, 1.35vw, 1.2rem); line-height: 1.45; color: var(--ink); }
+
+/* polar bear */
+.say { margin: 0; font-family: var(--serif); font-size: clamp(3rem, 6.6vw, 6.4rem); font-weight: 400; letter-spacing: -.02em; line-height: 1; text-wrap: balance; }
+.reveal-btn, .btn {
+  margin: 2.6rem 0 0; padding: 13px 22px; border: 1px solid var(--ink); border-radius: 0; cursor: pointer;
+  background: transparent; color: var(--ink);
+  font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  transition: background-color .25s, color .25s;
+}
+.reveal-btn:hover, .btn:hover { background: var(--ink); color: var(--bg); }
+.reveal { margin: 2.6rem auto 0; max-width: 40rem; }
+.reveal:not([hidden]) { animation: appear .7s var(--snap) both; }
+.reveal .h3 { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.1; }
+.takeaway { margin: 1.2rem 0 0; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.takeaway::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: .9em; vertical-align: .1em; background: var(--hi); }
+
+/* rounds */
+.rounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3.4vw, 56px); margin: 2.6rem 0 0; }
+.rounds > div { padding-top: 1.2rem; border-top: 3px solid var(--hi); }
+.rounds .label { margin: 0 0 .8rem; }
+.rounds h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 2.8vw, 2.6rem); line-height: 1.05; }
+
+/* file vs app */
+.diagram { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); margin: 2.6rem 0 0; }
+.diagram figure { margin: 0; }
+.diagram figcaption { margin: 0 0 1rem; }
+.diagram b {
+  display: grid; place-items: center; min-height: 64px; padding: 0 16px;
+  border: 1px solid var(--ink); font-size: 1rem; font-weight: 600; background: var(--bg);
+}
+.diagram .box { padding: 14px; border: 1px dashed var(--mute); }
+.diagram .box > .label { display: block; margin: 0 0 12px; }
+.diagram .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.diagram .flow { display: flex; align-items: center; gap: 10px; }
+.diagram .flow > b { flex: 1 1 0; }
+.diagram .col { display: grid; gap: 10px; flex: 1 1 0; }
+.diagram .db { border: 2px solid var(--hi); }
+.diagram .arrow { position: relative; flex: 0 0 26px; height: 1.5px; background: var(--ink); }
+.diagram .arrow::after { content: ""; position: absolute; right: 0; top: 50%; width: 7px; height: 7px; border: solid var(--ink); border-width: 1.5px 1.5px 0 0; translate: 0 -50%; rotate: 45deg; }
+
+/* memory game */
+.game { margin: 2.6rem 0 0; }
+.rounds-row { display: flex; flex-wrap: wrap; gap: 14px 34px; min-height: 3.6rem; }
+.rounds-row .g { display: flex; gap: .5em; font-family: var(--mono); font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 500; font-variant-numeric: tabular-nums; }
+.rounds-row .g span { display: inline-block; min-width: 1.3em; text-align: center; transition: color .4s; }
+.rounds-row .g.hidden span { color: var(--line); }
+.rounds-row .g.now span { color: var(--ink); animation: appear .5s var(--snap) both; }
+.rounds-row .g.now span:nth-child(2) { animation-delay: .06s; }
+.rounds-row .g.now span:nth-child(3) { animation-delay: .12s; }
+.game .btn { margin-top: 2rem; }
+.game-lesson { margin: 2.2rem 0 0; max-width: 40rem; }
+
+/* cost bars */
+.bars { display: grid; gap: 18px; }
+.bar .label { display: block; margin: 0 0 .5rem; }
+.bar i { display: block; height: 48px; width: calc(var(--v) * 100%); background: var(--ink); transform-origin: 0 50%; }
+.bar + .bar i { background: var(--hi); }
+.js .panel .bar i { scale: 0 1; transition: scale 1.1s var(--snap) .3s; }
+.js .panel.seen .bar i { scale: 1 1; }
+.js .panel.seen .bar + .bar i { transition-delay: .5s; }
+
+/* AI or code */
+.vote { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.vote li { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 1.05rem 0; border-bottom: 1px solid var(--line); }
+.vote span { font-size: clamp(1.1rem, 1.5vw, 1.35rem); font-weight: 500; letter-spacing: -.01em; }
+.vote button {
+  flex: 0 0 auto; min-width: 92px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 0; cursor: pointer; background: transparent;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--mute);
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.vote button:hover { border-color: var(--ink); color: var(--ink); }
+.vote button.done { border-color: var(--ink); background: var(--ink); color: var(--bg); cursor: default; }
+.vote button.done.ai { border-color: var(--hi); background: var(--hi); color: var(--navy); }
+
+/* placeholder for a screenshot */
+.frame {
+  display: grid; place-items: center; aspect-ratio: 16 / 10; width: 100%;
+  border: 1px dashed var(--mute); background: var(--big);
+}
+
+/* ---------- entrances: each slide's pieces rise in as it arrives ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .panel .in > * { opacity: 0; translate: 0 26px; transition: opacity .5s var(--snap), translate .85s var(--snap); transition-delay: calc(var(--i, 0) * 70ms + 40ms); }
+  .js .panel.seen .in > * { opacity: 1; translate: 0 0; }
+  .js .opener .display { clip-path: inset(0 0 100% 0); translate: 0 .3em; transition: clip-path .9s var(--snap) .12s, translate .9s var(--snap) .12s, opacity .4s .12s; }
+  .js .opener.seen .display { clip-path: inset(0 0 -.2em 0); }
+  .js .steps li { opacity: 0; translate: 0 14px; transition: opacity .5s var(--snap), translate .8s var(--snap); transition-delay: calc(var(--k) * 110ms + 250ms); }
+  .js .panel.seen .steps li { opacity: 1; translate: 0 0; }
+  .js .steps .loop { clip-path: inset(0 0 0 100%); transition: clip-path 1.1s var(--snap) .9s; }
+  .js .panel.seen .steps .loop { clip-path: inset(-12px -12px -12px -12px); }
+  .ynav, .xnav, .back, .mode { animation: appear .9s var(--ease) .25s both; }
+}
+
+/* ---------- smaller screens: the rail becomes a second row under the top bar ---------- */
+@media (max-width: 1080px) {
+  :root { --pad-x: 56px; --top: 150px; }
+  .topfade {
+    display: block; position: fixed; left: 0; right: 0; top: 0; z-index: 25; height: 118px; pointer-events: none;
+    background: linear-gradient(var(--bg) 74%, color-mix(in srgb, var(--bg) 0%, transparent));
+  }
+  .tone-navy .topfade { --bg: var(--navy); }
+  .ynav {
+    z-index: 31; top: 74px; bottom: auto; left: 0; right: 0; width: auto; display: block;
+    overflow-x: auto; scrollbar-width: none; pointer-events: auto;
+    mask-image: linear-gradient(90deg, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+  }
+  .ynav ul { display: flex; gap: 18px; width: max-content; padding: 0 var(--edge); margin: 0 auto; }
+  .ynav a::before { display: none; }
+  .ynav a.on { box-shadow: 0 2px 0 var(--hi); }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; align-items: start; }
+  .traits { grid-template-columns: minmax(0, 1fr); }
+  .traits li { display: flex; align-items: baseline; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .traits li::before { margin: 0; }
+}
+@media (max-width: 860px) {
+  :root { --pad-x: 22px; --top: 140px; }
+  .xnav { top: 12px; left: 56px; right: 0; }
+  .xnav .row { gap: 22px; padding-right: 28px; }
+  .ynav { top: 66px; }
+  .topfade { height: 112px; }
+  .panel { padding-bottom: 110px; }
+  .prompts, .rounds, .diagram { grid-template-columns: minmax(0, 1fr); }
+  .prompt dl { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .prompt dd { margin-bottom: .7rem; }
+  .steps { padding: 0; }
+  .steps ol { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .steps li { display: flex; align-items: baseline; gap: 1rem; }
+  .steps li::before { margin: 0; }
+  .steps li::after, .steps .loop { display: none; }
+  .ladder { height: 300px; gap: 5px; }
+  .ladder li { padding: .6rem .5rem; }
+}
+@media (max-height: 640px) and (min-width: 861px) {
+  :root { --top: 104px; }
+  .ladder { height: 36vh; }
+}

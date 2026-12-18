@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbit</title>
+<meta name="theme-color" content="#060508">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0f'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23ece6dc'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='6' fill='none' stroke='%23d08a4a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"/vendor/three/three.module.min.js","three/addons/":"/vendor/three/addons/"}}
+</script>
+</head>
+<body>
+<a class="demo-back" href="/demos/" aria-label="Back to demos"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="bar"><span class="logo">Orbit</span></header>
+
+<svg class="leaders" aria-hidden="true"></svg>
+<div class="labels" aria-hidden="true">
+  <span data-part="shell">Shell</span>
+  <span data-part="ring">Light ring</span>
+  <span data-part="core">Driver</span>
+  <span data-part="battery">Battery</span>
+  <span data-part="base">Base</span>
+</div>
+
+<div class="copy">
+  <article data-i="0" class="hero-copy">
+    <h1>Orbit</h1>
+  </article>
+  <article data-i="1">
+    <div class="num">5</div>
+    <h2>Five parts. Nothing else.</h2>
+  </article>
+  <article data-i="2">
+    <div class="num">360°</div>
+    <h2>Sound from every side.</h2>
+  </article>
+  <article data-i="3">
+    <div class="num">2700 K</div>
+    <h2>Turn the ring to dim.</h2>
+  </article>
+  <article data-i="4">
+    <div class="num">12 h</div>
+    <h2>Lift it. Take it outside.</h2>
+  </article>
+  <article data-i="5">
+    <h2>Your finish.</h2>
+    <div class="swatches" role="radiogroup" aria-label="Finish">
+      <button role="radio" aria-checked="true" data-f="0"><i style="background:#2b2b2d"></i>Graphite</button>
+      <button role="radio" aria-checked="false" data-f="1"><i style="background:#ddd5c8"></i>Bone</button>
+      <button role="radio" aria-checked="false" data-f="2"><i style="background:#b8643a"></i>Ember</button>
+    </div>
+  </article>
+  <article data-i="6">
+    <div class="num">$249</div>
+    <h2>Orbit.</h2>
+    <a class="cta" href="#" onclick="return false">Order Orbit</a>
+  </article>
+</div>
+
+<nav class="ticks" aria-label="Sections">
+  <button aria-label="Intro"></button><button aria-label="Parts"></button><button aria-label="Sound"></button><button aria-label="Light"></button><button aria-label="Battery"></button><button aria-label="Finish"></button><button aria-label="Order"></button>
+</nav>
+
+<main class="track">
+  <section></section><section></section><section></section><section></section><section></section><section></section>
+  <section class="last"><footer>Orbit · a BUSI 371 demo</footer></section>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

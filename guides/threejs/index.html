@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D & animation · Guides · BUSI 371</title>
+<meta name="description" content="Add a moving 3D scene to your page with three.js: describe it in plain words, let Claude Code build it and check it on every device.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/guides/guides.css">
+<script src="/guides/guide.js" defer></script>
+</head>
+<body>
+<a class="back" href="/guides/" aria-label="Back to guides"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<header class="g-head navy blueprint">
+  <div class="g-wrap">
+    <p class="kicker">Guide · three.js</p>
+    <h1 class="title">3D &amp; animation</h1>
+    <p class="lede">three.js lets a web page show moving 3D scenes. You describe the scene; Claude Code builds it.</p>
+  </div>
+</header>
+
+<main class="g-wrap g-body">
+
+  <section class="g-step" id="what">
+    <h2>What it is</h2>
+    <p>three.js is a free toolkit that lets a web page show 3D, right in the visitor&rsquo;s browser. Nothing to install, for you or for them.</p>
+    <p>Think of a tiny film set. There is a <strong>stage</strong> (the scene), a <strong>camera</strong> that decides what we see, <strong>lights</strong>, and the <strong>objects</strong> on stage: shapes, text, floating dots. Animation is just moving the camera or the objects a little, many times a second.</p>
+  </section>
+
+  <section class="g-step" id="setup">
+    <h2>Set it up</h2>
+    <p>Open your project folder in <a href="/guides/claude-code/">Claude Code</a>. That&rsquo;s all; Claude adds three.js to your page for you.</p>
+    <p>For ideas, look at the <a href="/demos/">demos</a>. Each one is a single page Claude built with three.js.</p>
+  </section>
+
+  <section class="g-step" id="describe">
+    <h2>Describe the scene</h2>
+    <p>Tell Claude what you want to see, the way you would brief a designer:</p>
+    <ul>
+      <li><strong>What is on stage:</strong> a slowly turning shape, a field of dots, your logo in 3D.</li>
+      <li><strong>Colors and mood:</strong> for example Rice Navy and Houston Blue, calm and slow.</li>
+      <li><strong>Where it sits:</strong> behind your headline, or as its own section.</li>
+      <li><strong>What it reacts to:</strong> the mouse, scrolling, or nothing.</li>
+    </ul>
+    <p>Start simple, then add one thing at a time: &ldquo;Now make the dots drift toward the mouse.&rdquo;</p>
+  </section>
+
+  <section class="g-step" id="check">
+    <h2>Check it</h2>
+    <p>Ask Claude to preview the page. Then open it on your phone too. 3D is hard work for a phone, so if it stutters or the phone gets warm, ask Claude to make the scene lighter.</p>
+    <p>Words that help: &ldquo;slower&rdquo;, &ldquo;fewer dots&rdquo;, &ldquo;softer light&rdquo;, &ldquo;keep the text easy to read on top&rdquo;.</p>
+  </section>
+
+  <section class="g-step" id="motion">
+    <h2>Be kind to every visitor</h2>
+    <p>Some people turn on a &ldquo;reduce motion&rdquo; setting because movement makes them feel sick. Ask Claude to show those visitors a still picture of the scene instead.</p>
+    <p>To test it on a Mac, turn on <strong>System Settings › Accessibility › Motion › Reduce motion</strong> (on macOS 15 and earlier it&rsquo;s under Display). On Windows 11, turn off <strong>Animation effects</strong> under <strong>Settings › Accessibility › Visual effects</strong>. The scene should stop.</p>
+  </section>
+
+  <section class="g-ask navy blueprint">
+    <h2 class="label">Hand it to Claude</h2>
+    <dl>
+      <dt>Goal</dt><dd>Add a slow, moving 3D scene behind the top of my landing page.</dd>
+      <dt>Context</dt><dd>I am a business student, not a developer. My page is [describe it]. The mood I want is [calm, playful, premium].</dd>
+      <dt>Constraints</dt><dd>Use three.js. Keep the headline easy to read on top. Use [your colors]. It must run smoothly on a phone. For visitors who turn on reduce motion, show one still frame instead.</dd>
+      <dt>Examples</dt><dd>A field of soft blue dots that drifts slowly and leans a little toward the mouse.</dd>
+      <dt>Iterate</dt><dd>Preview it, check it at phone size, and tell me how to test the reduce-motion setting on my computer. Then make a save point.</dd>
+    </dl>
+  </section>
+
+  <a class="g-next" href="/guides/sign-in/"><span><span class="label">Next guide</span><br><b>Sign-in</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+  <footer class="g-src">
+    <h2 class="label">Sources</h2>
+    <ul>
+      <li><a href="https://threejs.org/manual/#creating-a-scene" target="_blank" rel="noopener">three.js manual: Creating a scene</a>, checked 2026-12-15</li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion" target="_blank" rel="noopener">MDN: prefers-reduced-motion</a>, checked 2026-12-15</li>
+    </ul>
+  </footer>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

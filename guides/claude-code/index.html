@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code · Guides · BUSI 371</title>
+<meta name="description" content="Use Claude Code from the Code tab in the Claude app: open a folder, ask in plain words, check its work and set standing rules.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/guides/guides.css">
+<script src="/guides/guide.js" defer></script>
+</head>
+<body>
+<a class="back" href="/guides/" aria-label="Back to guides"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<header class="g-head navy blueprint">
+  <div class="g-wrap">
+    <p class="kicker">Guide · Claude Code</p>
+    <h1 class="title">Claude Code</h1>
+    <p class="lede">Claude Code is Claude with hands. It works on the files in a folder on your computer: it makes them, changes them and tests them, and it asks you first. You use it from the Code tab in the Claude app.</p>
+  </div>
+</header>
+
+<main class="g-wrap g-body">
+
+  <section class="g-step" id="what">
+    <h2>What it is</h2>
+    <p>In a normal chat, Claude can only talk. Claude Code can open a folder on your computer and work in it. Ask it for a budget tracker, and it makes the files, opens the page and checks that it works.</p>
+    <p>Think of chat Claude as a friend giving advice over the phone, and Claude Code as a contractor you let into one room of your house. It only works in the folder you give it, and you decide how often it checks with you.</p>
+  </section>
+
+  <section class="g-step" id="setup">
+    <h2>Set it up</h2>
+    <ol>
+      <li>Download the Claude app from <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>, sign in with your Rice email and pick the class account.</li>
+      <li>Click the <strong>Code</strong> tab at the top of the sidebar. If the tabs show only icons, hover over them to see their names.</li>
+      <li>Make an empty folder for your project, for example on your desktop, named after your idea.</li>
+      <li>In the row under the message box, click the first button and choose the top entry under <strong>Local</strong>. Then click the folder button next to it, choose <strong>Open folder…</strong> and pick your folder.</li>
+    </ol>
+    <aside class="g-note"><span class="label">If it asks for something</span><p>If the Code tab asks you to upgrade, your account doesn&rsquo;t include Claude Code yet: tell your instructor. On Windows, if it says Git is required, install Git for Windows from git-scm.com and try again.</p></aside>
+  </section>
+
+  <section class="g-step" id="modes">
+    <h2>Choose how often it checks with you</h2>
+    <p>The mode button in the row under the message box sets how much Claude does before asking you.</p>
+    <ul>
+      <li><strong>Manual</strong>: it asks before every change and shows you what it wants to do. Start here.</li>
+      <li><strong>Plan</strong>: it looks around, writes a plan and changes nothing until you approve the plan. Use it for anything bigger than a small fix.</li>
+      <li><strong>Accept edits</strong>: it changes files without asking, but still asks before anything else. Switch to it once you trust what it&rsquo;s doing.</li>
+    </ul>
+  </section>
+
+  <section class="g-step" id="ask">
+    <h2>Ask for what you want</h2>
+    <p>Type in plain words, the way you would brief a person. Use the five steps from the workshop: goal, context, constraints, examples, and how to check the result. A ready-to-paste example is at the bottom of this page.</p>
+    <p>You can step in at any time. Click the stop button to halt it, or type a correction and press Enter, and Claude takes it into account without stopping.</p>
+  </section>
+
+  <section class="g-step" id="check">
+    <h2>Check its work</h2>
+    <p>When Claude changes files, a count like <strong>+12 −1</strong> appears: lines added and removed. Click it to see every change. You don&rsquo;t need to read the changes line by line; read Claude&rsquo;s summary and try the result yourself.</p>
+    <p>Ask it to &ldquo;preview the page&rdquo;. It opens your page in a browser panel next to the chat, and it can click through the page to check its own work.</p>
+  </section>
+
+  <section class="g-step" id="rules">
+    <h2>Give it standing rules</h2>
+    <p>Ask Claude: &ldquo;Write a rules file for this project. I&rsquo;m not an engineer, so always explain changes in plain English.&rdquo; It saves the rules in your folder, in a file called CLAUDE.md, and reads them every time it starts.</p>
+    <p>When you catch yourself repeating an instruction, ask Claude to add it to the rules.</p>
+  </section>
+
+  <section class="g-step" id="save">
+    <h2>Save your work</h2>
+    <p>Say &ldquo;make a save point&rdquo; whenever something works. Claude saves the current state of the folder, so you can come back to it. The <a href="/guides/git/">Git &amp; GitHub guide</a> explains save points and how to keep a copy online.</p>
+  </section>
+
+  <section class="g-ask navy blueprint">
+    <h2 class="label">Hand it to Claude</h2>
+    <dl>
+      <dt>Goal</dt><dd>Build a one-page monthly budget tracker that I open in my browser.</dd>
+      <dt>Context</dt><dd>I am a business student, not an engineer. This folder is empty. Only I will use it, on my own laptop.</dd>
+      <dt>Constraints</dt><dd>Keep it to one simple page with no sign-in. Entries must still be there after I close the browser. Do the math with ordinary app logic; no AI features.</dd>
+      <dt>Examples</dt><dd>I add &ldquo;Groceries, 54.20, Food&rdquo;. The page lists it, shows the total per category, and shows how much is left of a $1,500 monthly budget.</dd>
+      <dt>Iterate</dt><dd>Show me a plan first and wait for my approval. After you build it, preview it, test adding and deleting an entry, and tell me in plain words what you checked. Then make a save point.</dd>
+    </dl>
+  </section>
+
+  <a class="g-next" href="/guides/git/"><span><span class="label">Next guide</span><br><b>Git &amp; GitHub</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+  <footer class="g-src">
+    <h2 class="label">Sources</h2>
+    <ul>
+      <li><a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">Get started with the desktop app</a> (Claude Code docs), checked 2026-12-17</li>
+      <li><a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">Use Claude Code Desktop</a> (Claude Code docs), checked 2026-12-17</li>
+      <li><a href="https://claude.com/download" target="_blank" rel="noopener">Download Claude</a>, checked 2026-12-17</li>
+    </ul>
+  </footer>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

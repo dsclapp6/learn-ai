@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Workshop · Session 1 · BUSI 371</title>
+<meta name="description" content="AI Workshop, Session 1: build something for yourself.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/site.js"></script>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/ai-workshop/workshop.css">
+</head>
+<body>
+<!--
+  How this page is built
+  - Each <article class="part"> is one part side by side (x). data-nav is its name in the top bar;
+    data-num and data-min give its number and minutes. The first part (no number) is the session's opening.
+  - Each <section class="panel"> inside a part is one slide going down (y). data-label is its name in the
+    left rail; data-id is the address after the slash (#s1-prompting/polar-bear).
+  - The first slide of every part becomes its navy title slide automatically.
+  - Add, remove or reorder parts and slides here; the navigation builds itself from them.
+-->
+<a class="back" href="/" aria-label="Back to home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+<div class="topfade" aria-hidden="true"></div>
+<nav class="xnav" aria-label="Parts"></nav>
+<nav class="ynav" aria-label="Slides"></nav>
+
+<main class="track" id="track" data-end-href="/ai-workshop/session-2/" data-end-label="Session 2">
+
+  <!-- ================= OPENING ================= -->
+  <article class="part" id="overview" data-nav="Session 1">
+    <section class="panel" data-id="start" data-label="Start">
+      <div class="in">
+        <p class="kicker"><span>AI Workshop</span><span>Session 1</span><span>75 min</span></p>
+        <h1 class="display">Build something <em>for yourself.</em></h1>
+      </div>
+    </section>
+
+    <section class="panel" data-id="today" data-label="Today">
+      <div class="in split">
+        <h2 class="h2">Today.</h2>
+        <div>
+          <div class="timebar" aria-hidden="true">
+            <a href="#s1-what" style="--m:10">1</a><a href="#s1-tools" style="--m:10">2</a><a href="#s1-prompting" style="--m:20">3</a><a href="#s1-build" style="--m:30">4</a><a href="#s1-share" style="--m:5">5</a>
+          </div>
+          <ol class="list agenda">
+            <li><h3><a href="#s1-what">What you can make with AI</a></h3><span class="min">10 min</span></li>
+            <li><h3><a href="#s1-tools">Which tool for what</a></h3><span class="min">10 min</span></li>
+            <li><h3><a href="#s1-prompting">Prompting</a></h3><span class="min">20 min</span></li>
+            <li><h3><a href="#s1-build">Build something small for yourself</a></h3><span class="min">30 min</span></li>
+            <li><h3><a href="#s1-share">Share and wrap up</a></h3><span class="min">5 min</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-id="how-it-runs" data-label="How it runs">
+      <div class="in">
+        <h2 class="h2">We show it.<br><em>Then you do it.</em></h2>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= 1. WHAT AI CAN MAKE ================= -->
+  <article class="part" id="s1-what" data-num="1" data-min="10" data-nav="What AI can make">
+    <section class="panel" data-id="why" data-label="Why">
+      <div class="in">
+        <h2 class="display">More than <em>a chat box.</em></h2>
+      </div>
+    </section>
+    <section class="panel" data-id="we-show" data-label="We show">
+      <div class="in split">
+        <div>
+          <span class="chip show">We show</span>
+          <h2 class="h2">Real things, made with AI.</h2>
+        </div>
+        <ol class="list">
+          <li><h3>A civilization game and a racing game</h3></li>
+          <li><h3>A full app: <a href="https://darioushclapp.com/#visor" target="_blank" rel="noopener">Visor</a></h3></li>
+          <li><h3>A dashboard from a spreadsheet</h3></li>
+          <li><h3>Excel and PowerPoint add-ons</h3></li>
+          <li><h3>A website, scraped into a table</h3></li>
+          <li><h3>AI using the computer</h3></li>
+        </ol>
+      </div>
+    </section>
+    <section class="panel" data-id="you-do" data-label="You do">
+      <div class="in">
+        <span class="chip">You do</span>
+        <h2 class="h2">What's one annoying thing <em>from your week?</em></h2>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= 2. WHICH TOOL ================= -->
+  <article class="part" id="s1-tools" data-num="2" data-min="10" data-nav="Which tool">
+    <section class="panel" data-id="why" data-label="Why">
+      <div class="in">
+        <h2 class="display">Which one <em>do I open?</em></h2>
+      </div>
+    </section>
+    <section class="panel" data-id="models" data-label="The models">
+      <div class="in">
+        <span class="chip show">We show</span>
+        <h2 class="h2">The main LLMs.</h2>
+        <ul class="names">
+          <li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>Grok</li>
+        </ul>
+      </div>
+    </section>
+    <section class="panel" data-id="ladder" data-label="The ladder">
+      <div class="in">
+        <span class="chip show">We show</span>
+        <h2 class="h2">One ladder, simple to advanced.</h2>
+        <ol class="ladder">
+          <li style="--i:1"><b>Chat</b></li>
+          <li style="--i:2"><b>Artifact</b></li>
+          <li style="--i:3"><b>Scheduled tasks</b></li>
+          <li style="--i:4"><b>Cowork</b></li>
+          <li style="--i:5"><b>Claude Code &amp; Grok Build</b></li>
+        </ol>
+      </div>
+    </section>
+    <section class="panel" data-id="you-do" data-label="You do">
+      <div class="in split">
+        <div>
+          <span class="chip">You do</span>
+          <h2 class="h2">Same prompt, <em>different AI.</em></h2>
+        </div>
+        <ol class="list">
+          <li><h3>Each table runs the same prompt in a different LLM.</h3></li>
+          <li><h3>We compare the answers on screen.</h3></li>
+          <li><h3>We call out tasks. You vote on which tool fits.</h3></li>
+        </ol>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= 3. PROMPTING ================= -->
+  <article class="part" id="s1-prompting" data-num="3" data-min="20" data-nav="Prompting">
+    <section class="panel" data-id="why" data-label="Why">
+      <div class="in">
+        <h2 class="display">Vague in, <em>vague out.</em></h2>
+      </div>
+    </section>
+
+    <section class="panel" data-id="how-it-behaves" data-label="Behavior">
+      <div class="in">
+        <span class="chip show">We show</span>
+        <h2 class="h2">Know how it behaves.</h2>
+        <ol class="traits">
+          <li>It's incredibly literal.</li>
+          <li>It fills in the blanks.</li>
+          <li>Confidence &ne; correctness.</li>
+          <li>It wants to please you.</li>
+          <li>Its memory isn't perfect.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel" data-id="five-steps" data-label="Five steps">
+      <div class="in">
+        <span class="chip show">We show</span>
+        <h2 class="h2">Five steps. <em>Every time.</em></h2>
+        <div class="steps">
+          <ol>
+            <li><b>Goal</b></li>
+            <li><b>Context</b></li>
+            <li><b>Constraints</b></li>
+            <li><b>Examples</b></li>
+            <li><b>Iterate &amp; verify</b></li>
+          </ol>
+          <span class="loop" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-id="planner" data-label="Planner">
+      <div class="in">
+        <span class="chip show">Demo prompt</span>
+        <h2 class="h2">The same request, twice.</h2>
+        <div class="prompts">
+          <figure class="prompt">
+            <figcaption class="label">Vague</figcaption>
+            <p>Make me a study planner.</p>
+          </figure>
+          <figure class="prompt detailed">
+            <figcaption class="label">Five steps</figcaption>
+            <dl>
+              <dt><i>01</i>Goal</dt><dd>Build me a study planner for this week.</dd>
+              <dt><i>02</i>Context</dt><dd>I'm a college student taking five classes. My syllabi are attached.</dd>
+              <dt><i>03</i>Constraints</dt><dd>One column, big dates, soonest first. I can check things off.</dd>
+              <dt><i>04</i>Examples</dt><dd>Here's a screenshot of a planner I like.</dd>
+              <dt><i>05</i>Verify</dt><dd>Before you build it, list every deadline you found.</dd>
+            </dl>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-id="email" data-label="Email">
+      <div class="in split">
+        <div>
+          <span class="chip show">Demo prompt</span>
+          <h2 class="h2">Same steps, <em>an email.</em></h2>
+        </div>
+        <figure class="prompt detailed">
+          <dl>
+            <dt><i>01</i>Goal</dt><dd>Draft an email asking my professor for feedback on my project idea.</dd>
+            <dt><i>02</i>Context</dt><dd>She teaches communications at Rice. I'm in her Tuesday section.</dd>
+            <dt><i>03</i>Constraints</dt><dd>Only use what's in the course slides I attached. Under 150 words.</dd>
+            <dt><i>04</i>Examples</dt><dd>Two emails I've sent her before. Match my tone.</dd>
+            <dt><i>05</i>Iterate</dt><dd>Ask me questions before you write. Then flag anything you weren't sure about.</dd>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel" data-id="feedback" data-label="Feedback">
+      <div class="in split">
+        <div>
+          <span class="chip show">Demo prompt</span>
+          <h2 class="h2">Get feedback, <em>not a draft.</em></h2>
+        </div>
+        <figure class="prompt detailed">
+          <dl>
+            <dt><i>01</i>Goal</dt><dd>Here's the email I wrote. Don't rewrite it.</dd>
+            <dt><i>02</i>Tone</dt><dd>Is the tone right for a professor?</dd>
+            <dt><i>03</i>Push back</dt><dd>Play devil's advocate. Why might she say no?</dd>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel" data-id="tricks" data-label="Tricks">
+      <div class="in split">
+        <div>
+          <span class="chip show">We show</span>
+          <h2 class="h2">You don't have to <em>type it all.</em></h2>
+        </div>
+        <ol class="list">
+          <li><h3><b>Show it.</b> Upload a picture of a design you like.</h3></li>
+          <li><h3><b>Say it.</b> Talk it out, then turn the transcript into a prompt.</h3></li>
+          <li><h3><b>Act it out.</b> xQc records the motions he wants and hands the videos to ChatGPT.</h3></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel polar" data-id="polar-bear" data-label="Polar bear">
+      <div class="in center">
+        <p class="say">Don't think about <em>a polar bear.</em></p>
+        <button class="reveal-btn" type="button" aria-expanded="false" aria-controls="polar-reveal">What happened?</button>
+        <div class="reveal" id="polar-reveal" hidden>
+          <p class="h3">You thought about it anyway.</p>
+          <p class="takeaway">Say what you want, not what you don't.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-id="you-do" data-label="You do">
+      <div class="in">
+        <span class="chip">You do</span>
+        <h2 class="h2">Three rounds.</h2>
+        <div class="rounds">
+          <div><p class="label">Round 1</p><h3>One sentence.</h3></div>
+          <div><p class="label">Round 2</p><h3>All five steps.</h3></div>
+          <div><p class="label">Round 3</p><h3>Compare them.</h3></div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= 4. BUILD ================= -->
+  <article class="part" id="s1-build" data-num="4" data-min="30" data-nav="Build">
+    <section class="panel" data-id="why" data-label="Why">
+      <div class="in">
+        <h2 class="display">Build the thing <em>you wrote down.</em></h2>
+      </div>
+    </section>
+    <section class="panel" data-id="we-show" data-label="We show">
+      <div class="in">
+        <span class="chip show">We show</span>
+        <h2 class="h2">One live build, <em>breaks included.</em></h2>
+      </div>
+    </section>
+    <section class="panel" data-id="you-do" data-label="You do">
+      <div class="in split">
+        <div>
+          <span class="chip">You do</span>
+          <h2 class="h2">Your turn.</h2>
+        </div>
+        <ol class="list">
+          <li><h3>Build the thing you wrote down.</h3></li>
+          <li><h3><b>Stuck?</b> A dashboard of your week, or your syllabus into your calendar.</h3></li>
+          <li><h3><b>Calendar?</b> Have AI list the events before it adds anything.</h3></li>
+        </ol>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= 5. SHARE ================= -->
+  <article class="part" id="s1-share" data-num="5" data-min="5" data-nav="Share">
+    <section class="panel" data-id="show" data-label="Show">
+      <div class="in">
+        <h2 class="display">Show what <em>you made.</em></h2>
+      </div>
+    </section>
+    <section class="panel" data-id="next-time" data-label="Next time">
+      <div class="in split">
+        <div>
+          <span class="chip">For next time</span>
+          <h2 class="h2">Bring two things.</h2>
+        </div>
+        <ol class="list">
+          <li><h3>The idea for your class project.</h3></li>
+          <li><h3>One sentence on who the user is.</h3></li>
+        </ol>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+
+<script src="/ai-workshop/workshop.js"></script>
+</body>
+</html>

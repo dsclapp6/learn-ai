@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Workshop · BUSI 371</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- The workshop is now two pages, one per session. Old links land on the right one, hash and all. -->
+<script>
+  (function () {
+    var h = location.hash || '', two = /^#s2-|^#overview\/session-2/.test(h);
+    if (/^#overview\//.test(h)) h = '';
+    location.replace('/ai-workshop/session-' + (two ? 2 : 1) + '/' + h);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/ai-workshop/session-1/"></noscript>
+</head>
+<body>
+<p><a href="/ai-workshop/session-1/">Session 1</a> · <a href="/ai-workshop/session-2/">Session 2</a></p>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APIs · Guides · BUSI 371</title>
+<meta name="description" content="Add Claude to your own app: get an API key, keep it secret on your host, and let Claude Code build the rest.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/guides/guides.css">
+<script src="/guides/guide.js" defer></script>
+</head>
+<body>
+<a class="back" href="/guides/" aria-label="Back to guides"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<header class="g-head navy blueprint">
+  <div class="g-wrap">
+    <p class="kicker">Guide · Claude API</p>
+    <h1 class="title">APIs</h1>
+    <p class="lede">Add Claude to your own app: a box where visitors type, and an answer from Claude comes back. Claude Code builds it. Your job is to get a key and keep it secret.</p>
+  </div>
+</header>
+
+<main class="g-wrap g-body">
+
+  <section class="g-step" id="what">
+    <h2>What an API is</h2>
+    <p>An API is a way for one program to ask another for something. Think of a waiter: your app hands over an order, the kitchen (here, Claude) cooks it, and the waiter brings back the answer.</p>
+    <p>An <strong>API key</strong> is the password that lets your app place orders. Every order is charged to your account, so treat the key like a credit card number.</p>
+  </section>
+
+  <section class="g-step" id="need">
+    <h2>Decide if you need it</h2>
+    <p>Every request costs a little money and takes a few seconds. Ordinary app logic is free, instant and gives the same answer every time. Use Claude only for the part ordinary logic can&rsquo;t do.</p>
+    <div class="g-pick">
+      <div><b>Ask Claude</b><p>Summarize free text. Rewrite in a different tone. Sort messy feedback into themes. Answer questions about a document.</p></div>
+      <div><b>Use ordinary logic</b><p>Totals and percentages. Sorting and filtering. Dates. Checking that a form is filled in. Claude Code builds these without any API.</p></div>
+    </div>
+  </section>
+
+  <section class="g-step" id="key">
+    <h2>Get an API key</h2>
+    <ol>
+      <li>Sign in at <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>, the Claude Console.</li>
+      <li>Open <strong>API keys</strong> and create a key.</li>
+      <li>Copy it into your password manager. You need it once more, in step 4.</li>
+    </ol>
+    <p>Use is billed to your Console account. Free and Pro Claude plans don&rsquo;t include API credits.</p>
+  </section>
+
+  <section class="g-step" id="secret">
+    <h2>Keep the key secret</h2>
+    <p>Anything inside your web page can be read by any visitor. So the key lives in a small helper on your host, which Cloudflare calls a Worker. Your page asks the helper, and the helper asks Claude. Visitors never see inside it.</p>
+    <ol>
+      <li>Ask Claude Code: &ldquo;Build a Cloudflare Worker that takes a question from my page, asks Claude, and sends back the answer. Read the API key from a secret named ANTHROPIC_API_KEY. Don&rsquo;t ask me for the key.&rdquo; Then publish it as in the Publishing guide.</li>
+      <li>In the Cloudflare dashboard, open <strong>Workers &amp; Pages</strong>, select your Worker, then <strong>Settings</strong>.</li>
+      <li>Under <strong>Variables and Secrets</strong>, select <strong>Add</strong>. Choose the type <strong>Secret</strong>, name it ANTHROPIC_API_KEY, paste the key as the value and select <strong>Deploy</strong>.</li>
+    </ol>
+    <p>On Vercel, the same place is your project&rsquo;s <strong>Settings › Environment Variables</strong>.</p>
+    <aside class="g-note"><span class="label">Watch out</span><p>Never paste the key into your page, into a chat, or into a file that goes to GitHub. The host&rsquo;s secret settings are the only place it goes.</p></aside>
+  </section>
+
+  <section class="g-step" id="cost">
+    <h2>Keep the cost down</h2>
+    <p>You pay for every word Claude reads and writes. Ask Claude Code to:</p>
+    <ul>
+      <li><strong>Cap the length of each answer.</strong> A cap means one request can never cost more than a few cents.</li>
+      <li><strong>Use a cheaper model for simple jobs.</strong> Haiku costs about a fortieth of Opus, and short summaries or sorting often work just as well on it.</li>
+      <li><strong>Limit how long a question can be</strong>, and how many questions one visitor can ask.</li>
+    </ul>
+    <p>Anyone who can open your page can use the box, and every use is billed to you. Check your spending in the Console while you test.</p>
+  </section>
+
+  <section class="g-ask navy blueprint">
+    <h2 class="label">Hand it to Claude</h2>
+    <dl>
+      <dt>Goal</dt><dd>Add a box to my app where people type a question and Claude answers.</dd>
+      <dt>Context</dt><dd>I am a business student, not a developer. My app is [describe it]. The box is for [what people will ask]. My site is published on [Cloudflare or Vercel]. I have an API key but I will add it to the host&rsquo;s secret settings myself.</dd>
+      <dt>Constraints</dt><dd>Never ask me for the key and never put it in the page or in my files. Read it from a secret named ANTHROPIC_API_KEY. Cap the answer length, use the cheapest model that does the job well, and reject questions over 2,000 characters.</dd>
+      <dt>Examples</dt><dd>I type &ldquo;Summarize these three reviews&rdquo; and paste them. A short summary shows up under the box within a few seconds.</dd>
+      <dt>Iterate</dt><dd>Tell me exactly where to paste the key in the host&rsquo;s dashboard. After I do, test the box on the live site, tell me what one question costs, and make a save point.</dd>
+    </dl>
+  </section>
+
+  <a class="g-next" href="/guides/threejs/"><span><span class="label">Next guide</span><br><b>3D &amp; animation</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+  <footer class="g-src">
+    <h2 class="label">Sources</h2>
+    <ul>
+      <li><a href="https://developers.cloudflare.com/workers/configuration/secrets/" target="_blank" rel="noopener">Cloudflare Workers: Secrets</a> (via GitHub, cloudflare-docs), checked 2026-12-15</li>
+      <li><a href="https://platform.claude.com/docs/en/api/messages/create" target="_blank" rel="noopener">Claude API: Create a message</a>, checked 2026-12-15</li>
+      <li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude API pricing</a>, checked 2026-12-15</li>
+      <li><a href="https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers" target="_blank" rel="noopener">API credits for Claude plans</a>, checked 2026-12-15</li>
+      <li><a href="https://vercel.com/docs/environment-variables/managing-environment-variables" target="_blank" rel="noopener">Managing environment variables</a> (Vercel docs), checked 2026-12-17</li>
+    </ul>
+  </footer>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domains · Guides · BUSI 371</title>
+<meta name="description" content="Pick, buy and keep your own domain name, then point it at your site.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/guides/guides.css">
+<script src="/guides/guide.js" defer></script>
+</head>
+<body>
+<a class="back" href="/guides/" aria-label="Back to guides"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<header class="g-head navy blueprint">
+  <div class="g-wrap">
+    <p class="kicker">Guide · Registrars · DNS</p>
+    <h1 class="title">Domains</h1>
+    <p class="lede">Buy a name like yourname.com and point it at your site. Most of this is shopping; the host does the hard part.</p>
+  </div>
+</header>
+
+<main class="g-wrap g-body">
+
+  <section class="g-step" id="what">
+    <h2>What it is</h2>
+    <p>A <strong>domain</strong> is your site&rsquo;s name, like yourname.com. It works like a street address. You rent it by the year.</p>
+    <p>A <strong>registrar</strong> is the shop you rent it from. <strong>DNS</strong> is the internet&rsquo;s contact list: it matches your domain to the computers that hold your site, the way your phone matches a name to a number.</p>
+  </section>
+
+  <section class="g-step" id="choose">
+    <h2>Choose a name</h2>
+    <p>Short, easy to spell, easy to say out loud. Ask Claude for ideas: &ldquo;Give me 20 short domain names for [your idea]. Avoid hyphens and odd spellings.&rdquo;</p>
+    <p>Then search for your favorites at a registrar. If a name doesn&rsquo;t show up as available, someone already has it.</p>
+  </section>
+
+  <section class="g-step" id="registrar">
+    <h2>Pick a registrar</h2>
+    <p>The same name costs different amounts at different registrars, and the first year is often discounted. Before you buy, check the renewal price, since that is what you pay every year after.</p>
+    <div class="g-pick">
+      <div><b>Cloudflare</b><p>Charges what the registry charges, with no markup. Hides your contact details by default. Pick it if you publish on Cloudflare.</p></div>
+      <div><b>Porkbun</b><p>Hides your contact details for free on most names, including after renewal.</p></div>
+      <div><b>Namecheap, GoDaddy</b><p>Large registrars. Compare the renewal price, and whether hiding your contact details costs extra.</p></div>
+      <div><b>Vercel</b><p>Also sells domains, if you publish on Vercel.</p></div>
+    </div>
+  </section>
+
+  <section class="g-step" id="buy">
+    <h2>Buy it</h2>
+    <p>Every registrar works the same way: search, add to cart, choose how many years, enter your contact details, pay. Use your real details; a registration with false contact information can be suspended.</p>
+    <h3>On Cloudflare</h3>
+    <ol>
+      <li>In the <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare dashboard</a>, go to <strong>Register domains</strong>. Your account email must be verified.</li>
+      <li>Type the name and select <strong>Search</strong>.</li>
+      <li>Select <strong>Purchase</strong>, then choose the number of years under <strong>Payment option</strong>.</li>
+      <li>Fill in your contact and payment details and select <strong>Complete purchase</strong>.</li>
+    </ol>
+  </section>
+
+  <section class="g-step" id="point">
+    <h2>Point it at your site</h2>
+    <p>Your host walks you through it, and the steps are in <a href="/guides/deploy/#domain">Publishing</a>. On Cloudflare, with a domain bought there, the host fills in the DNS for you. On Vercel, you copy a few settings it shows you into your registrar&rsquo;s DNS page.</p>
+    <aside class="g-note"><span class="label">Watch out</span><p>If your domain already sends or receives email, ask Claude to help you copy the existing DNS settings before you move anything. Otherwise the email can stop working.</p></aside>
+  </section>
+
+  <section class="g-step" id="keep">
+    <h2>Keep it</h2>
+    <p>A domain is paid by the year. Turn on auto-renew and keep your payment card current, or you can lose the name. Cloudflare turns auto-renew on by default and first tries to renew about 30 days before it runs out.</p>
+  </section>
+
+  <section class="g-ask navy blueprint">
+    <h2 class="label">Hand it to Claude</h2>
+    <dl>
+      <dt>Goal</dt><dd>Help me pick and buy a domain for my site, and point it at my site.</dd>
+      <dt>Context</dt><dd>I am a business student, not a developer. My site is about [describe it]. It is published on [Vercel or Cloudflare]. My budget is about [amount] a year.</dd>
+      <dt>Constraints</dt><dd>Suggest names that are short and easy to spell, and no hyphens. Tell me to check the renewal price, not just the first year. Walk me through the DNS steps one at a time and wait for me after each one.</dd>
+      <dt>Examples</dt><dd>Good names look like &ldquo;tallyclub.com&rdquo; or &ldquo;duesdesk.com&rdquo;.</dd>
+      <dt>Iterate</dt><dd>After I buy it, help me connect it, then tell me how to check that the address opens my site with the padlock in the address bar.</dd>
+    </dl>
+  </section>
+
+  <a class="g-next" href="/guides/databases/"><span><span class="label">Next guide</span><br><b>Databases</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+  <footer class="g-src">
+    <h2 class="label">Sources</h2>
+    <ul>
+      <li><a href="https://developers.cloudflare.com/registrar/" target="_blank" rel="noopener">Cloudflare Registrar</a>, checked 2026-12-15</li>
+      <li><a href="https://developers.cloudflare.com/registrar/get-started/register-domain/" target="_blank" rel="noopener">Cloudflare: Register a new domain</a>, checked 2026-12-15</li>
+      <li><a href="https://developers.cloudflare.com/registrar/account-options/renew-domains/" target="_blank" rel="noopener">Cloudflare: Renew domains</a>, checked 2026-12-15</li>
+      <li><a href="https://developers.cloudflare.com/dns/nameservers/" target="_blank" rel="noopener">Cloudflare: Nameservers</a>, checked 2026-12-15</li>
+      <li><a href="https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/" target="_blank" rel="noopener">Cloudflare: DNS record types</a>, checked 2026-12-15</li>
+      <li><a href="https://developers.cloudflare.com/workers/configuration/routing/custom-domains/" target="_blank" rel="noopener">Cloudflare Workers: Custom Domains</a>, checked 2026-12-15</li>
+      <li><a href="https://porkbun.com/products/whois_privacy" target="_blank" rel="noopener">Porkbun: Free WHOIS privacy</a>, checked 2026-12-15</li>
+      <li><a href="https://vercel.com/docs/domains/working-with-domains/add-a-domain" target="_blank" rel="noopener">Vercel: Adding a custom domain</a>, checked 2026-12-15</li>
+      <li><a href="https://vercel.com/docs/domains/working-with-ssl" target="_blank" rel="noopener">Vercel: SSL certificates</a>, checked 2026-12-15</li>
+    </ul>
+  </footer>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

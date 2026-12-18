@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in · Guides · BUSI 371</title>
+<meta name="description" content="Let people sign in with an emailed magic link using Supabase, and give each person their own data.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/guides/guides.css">
+<script src="/guides/guide.js" defer></script>
+</head>
+<body>
+<a class="back" href="/guides/" aria-label="Back to guides"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<header class="g-head navy blueprint">
+  <div class="g-wrap">
+    <p class="kicker">Guide · Supabase Auth</p>
+    <h1 class="title">Sign-in</h1>
+    <p class="lede">Let people sign in with just their email, then keep each person&rsquo;s data to themselves. Built on Supabase, set up by Claude Code.</p>
+  </div>
+</header>
+
+<main class="g-wrap g-body">
+
+  <section class="g-step" id="what">
+    <h2>How it works</h2>
+    <p>The visitor types their email and clicks a button. Supabase emails them a sign-in link, called a magic link. When they click it, they land back on your site, signed in. It works like a hotel mailing you a room key: nobody has a password to forget.</p>
+    <p>If the email is new, Supabase creates the account on the spot. This guide builds on <a href="/guides/databases/">Databases</a>: you need a Supabase project and the Supabase connector.</p>
+  </section>
+
+  <section class="g-step" id="urls">
+    <h2>Tell Supabase where your site lives</h2>
+    <ol>
+      <li>Open your project in Supabase, then <strong>Authentication › URL Configuration</strong>.</li>
+      <li>Set <strong>Site URL</strong> to your live address, for example your vercel.app address.</li>
+      <li>Under <strong>Redirect URLs</strong>, add every address the link may send people back to. Ask Claude which preview address to add too, so you can test on your laptop.</li>
+    </ol>
+    <p>Supabase only sends people back to addresses on this list.</p>
+    <aside class="g-note"><span class="label">Watch out</span><p>Until you set up your own email sender, Supabase only sends sign-in emails to members of your project&rsquo;s team, and only a few per hour. Test with your own address. Before real users arrive, ask Claude to walk you through setting up an email sender.</p></aside>
+  </section>
+
+  <section class="g-step" id="build">
+    <h2>Build it with Claude Code</h2>
+    <p>Ask: &ldquo;Using the Supabase connector, add email sign-in with a magic link to my site. Show who is signed in, with a sign-out button.&rdquo;</p>
+    <p>People stay signed in when they come back, until they sign out.</p>
+  </section>
+
+  <section class="g-step" id="own">
+    <h2>Give each person their own data</h2>
+    <p>Ask Claude to tag every row with the person who made it, and to set the Row Level Security rules so each person can only see and change their own rows.</p>
+    <p>Then test it: sign in as yourself, add something, sign out, sign in with a second email address, and check you can&rsquo;t see the first person&rsquo;s data.</p>
+  </section>
+
+  <section class="g-step" id="users">
+    <h2>See who signed up</h2>
+    <p>Every account shows up in Supabase under <strong>Authentication › Users</strong>.</p>
+  </section>
+
+  <section class="g-ask navy blueprint">
+    <h2 class="label">Hand it to Claude</h2>
+    <dl>
+      <dt>Goal</dt><dd>Let people sign in to my app with a magic link and keep their data private.</dd>
+      <dt>Context</dt><dd>I am a business student, not a developer. My app is [describe it], published at [address]. It uses my Supabase project [name], and the Supabase connector is added.</dd>
+      <dt>Constraints</dt><dd>Email sign-in only, no passwords. Each person may only see and change their own rows; visitors who aren&rsquo;t signed in see nothing private. Use only the publishable key in the page. Explain every rule in plain words.</dd>
+      <dt>Examples</dt><dd>I sign in, add a note and see it. My classmate signs in on their laptop and sees only their own notes.</dd>
+      <dt>Iterate</dt><dd>Tell me exactly what to set under Authentication › URL Configuration. Test sign-in and sign-out yourself where you can, then tell me how to test with two accounts, and make a save point.</dd>
+    </dl>
+  </section>
+
+  <a class="g-next" href="/guides/payments/"><span><span class="label">Next guide</span><br><b>Payments</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+  <footer class="g-src">
+    <h2 class="label">Sources</h2>
+    <ul>
+      <li><a href="https://supabase.com/docs/guides/auth/auth-email-passwordless" target="_blank" rel="noopener">Supabase: Passwordless email sign-in</a>, checked 2026-12-15</li>
+      <li><a href="https://supabase.com/docs/guides/auth/redirect-urls" target="_blank" rel="noopener">Supabase: Redirect URLs</a>, checked 2026-12-15</li>
+      <li><a href="https://supabase.com/docs/guides/auth/auth-smtp" target="_blank" rel="noopener">Supabase: Send emails with custom SMTP</a>, checked 2026-12-15</li>
+      <li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener">Supabase: Row Level Security</a>, checked 2026-12-15</li>
+    </ul>
+  </footer>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

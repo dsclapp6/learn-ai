@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Workshop · Session 2 · BUSI 371</title>
+<meta name="description" content="AI Workshop, Session 2: build something real for your project.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/site.js"></script>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/ai-workshop/workshop.css">
+</head>
+<body>
+<!-- Built like /ai-workshop/session-1/: parts side by side, slides down; the navigation builds itself. -->
+<a class="back" href="/" aria-label="Back to home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+<div class="topfade" aria-hidden="true"></div>
+<nav class="xnav" aria-label="Parts"></nav>
+<nav class="ynav" aria-label="Slides"></nav>
+
+<main class="track" id="track" data-end-href="/" data-end-label="Home">
+
+  <!-- ================= OPENING ================= -->
+  <article class="part" id="overview" data-nav="Session 2">
+    <section class="panel" data-id="start" data-label="Start">
+      <div class="in">
+        <p class="kicker"><span>AI Workshop</span><span>Session 2</span><span>75 min</span></p>
+        <h1 class="display">Build something <em>real.</em></h1>
+      </div>
+    </section>
+
+    <section class="panel" data-id="today" data-label="Today">
+      <div class="in split">
+        <h2 class="h2">Today.</h2>
+        <div>
+          <div class="timebar" aria-hidden="true">
+            <a href="#s2-apps" style="--m:10">1</a><a href="#s2-online" style="--m:10">2</a><a href="#s2-tokens" style="--m:10">3</a><a href="#s2-design" style="--m:10">4</a><a href="#s2-work" style="--m:20">5</a><a href="#s2-users" style="--m:15">6</a>
+          </div>
+          <ol class="list agenda">
+            <li><h3><a href="#s2-apps">HTML file vs a real app</a></h3><span class="min">10 min</span></li>
+            <li><h3><a href="#s2-online">Put it online</a></h3><span class="min">10 min</span></li>
+            <li><h3><a href="#s2-tokens">Tokens and building efficiently</a></h3><span class="min">10 min</span></li>
+            <li><h3><a href="#s2-design">UI design</a></h3><span class="min">10 min</span></li>
+            <li><h3><a href="#s2-work">Work on your project</a></h3><span class="min">20 min</span></li>
+            <li><h3><a href="#s2-users">Know your user</a></h3><span class="min">15 min</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= 1. FILE VS APP ================= -->
+  <article class="part" id="s2-apps" data-num="1" data-min="10" data-nav="File vs app">
+    <section class="panel" data-id="why" data-label="Why">
+      <div class="in">
+        <h2 class="display">A file is a demo. <em>An app remembers.</em></h2>
+      </div>
+    </section>
+    <section class="panel" data-id="we-show" data-label="We show">
+      <div class="in">
+        <span class="chip show">We show</span>
+        <h2 class="h2">Where the data lives.</h2>
+        <div class="diagram">
+          <figure>
+            <figcaption class="label">An HTML file</figcaption>
+            <div class="box device">
+              <span class="label">One browser</span>
+              <div class="row"><b>Page</b><b>Data</b></div>
+            </div>
+          </figure>
+          <figure>
+            <figcaption class="label">A real app</figcaption>
+            <div class="flow">
+              <div class="col"><b>Phone</b><b>Laptop</b></div>
+              <i class="arrow" aria-hidden="true"></i>
+              <b>App</b>
+              <i class="arrow" aria-hidden="true"></i>
+              <b class="db">Data</b>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="panel" data-id="you-do" data-label="You do">
+      <div class="in split">
+        <div>
+          <span class="chip">You do</span>
+          <h2 class="h2">Is it <em>still there?</em></h2>
+        </div>
+        <ol class="list">
+          <li><h3>Type something into what you built last time.</h3></li>
+          <li><h3>Open it on another device.</h3></li>
+          <li><h3>List what your project needs to remember about a user.</h3></li>
+        </ol>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= 2. PUT IT ONLINE ================= -->
+  <article class="part" id="s2-online" data-num="2" data-min="10" data-nav="Put it online">
+    <section class="panel" data-id="why" data-label="Why">
+      <div class="in">
+        <h2 class="display">A link <em>anybody can open.</em></h2>
+      </div>
+    </section>
+    <section class="panel" data-id="we-show" data-label="We show">
+      <div class="in split">
+        <div>
+          <span class="chip show">We show</span>
+          <h2 class="h2">Live, <em>in front of you.</em></h2>
+        </div>
+        <ol class="list">
+          <li><h3>Put a small project online with Cloudflare or Vercel.</h3></li>
+          <li><h3>Change one thing. Watch it update.</h3></li>
+          <li><h3>This site works the same way.</h3></li>
+        </ol>
+      </div>
+    </section>
+    <section class="panel" data-id="you-do" data-label="You do">
+      <div class="in split">
+        <div>
+          <span class="chip">You do</span>
+          <h2 class="h2">Send someone <em>a link.</em></h2>
+        </div>
+        <ol class="list">
+          <li><h3>Open our link on your phone.</h3></li>
+          <li><h3>Put your own project online.</h3></li>
+          <li><h3>Send the link to the person next to you.</h3></li>
+        </ol>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= 3. TOKENS ================= -->
+  <article class="part" id="s2-tokens" data-num="3" data-min="10" data-nav="Tokens">
+    <section class="panel" data-id="why" data-label="Why">
+      <div class="in">
+        <h2 class="display">Everything AI reads and writes <em>costs tokens.</em></h2>
+      </div>
+    </section>
+    <section class="panel" data-id="memory-game" data-label="Memory game">
+      <div class="in">
+        <span class="chip">You do</span>
+        <h2 class="h2">Remember the numbers.</h2>
+        <div class="game" aria-live="polite">
+          <div class="rounds-row"></div>
+          <button class="btn" type="button">Start</button>
+        </div>
+        <div class="reveal game-lesson" hidden>
+          <p class="h3">That's a context window.</p>
+          <p class="takeaway">Write what matters somewhere it lasts.</p>
+        </div>
+      </div>
+    </section>
+    <section class="panel" data-id="leaner" data-label="Leaner">
+      <div class="in split">
+        <div>
+          <span class="chip show">We show</span>
+          <h2 class="h2">A Mirakl agent, <em>64% cheaper.</em></h2>
+        </div>
+        <div class="bars" aria-label="Cost before: 100. Cost after: 36.">
+          <div class="bar" style="--v:1"><span class="label">Before</span><i></i></div>
+          <div class="bar" style="--v:.36"><span class="label">Leaner, with plain code</span><i></i></div>
+        </div>
+      </div>
+    </section>
+    <section class="panel" data-id="ai-or-code" data-label="AI or code?">
+      <div class="in split">
+        <div>
+          <span class="chip">You do</span>
+          <h2 class="h2">AI <em>or code?</em></h2>
+        </div>
+        <ul class="vote">
+          <li><span>Add up a total</span><button type="button" data-a="Code">Reveal</button></li>
+          <li><span>Read a messy email</span><button type="button" data-a="AI">Reveal</button></li>
+          <li><span>Sort a list by date</span><button type="button" data-a="Code">Reveal</button></li>
+          <li><span>Write a reply</span><button type="button" data-a="AI">Reveal</button></li>
+        </ul>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= 4. UI DESIGN ================= -->
+  <article class="part" id="s2-design" data-num="4" data-min="10" data-nav="UI design">
+    <section class="panel" data-id="why" data-label="Why">
+      <div class="in">
+        <h2 class="display">Every piece <em>has a reason.</em></h2>
+      </div>
+    </section>
+    <section class="panel" data-id="we-show" data-label="We show">
+      <div class="in split">
+        <div>
+          <span class="chip show">We show</span>
+          <h2 class="h2">One Visor screen.</h2>
+        </div>
+        <div class="frame" role="img" aria-label="Placeholder for a Visor screen"><span class="label">Visor screen</span></div>
+      </div>
+    </section>
+    <section class="panel" data-id="you-do" data-label="You do">
+      <div class="in split">
+        <div>
+          <span class="chip">You do</span>
+          <h2 class="h2">What is it <em>for?</em></h2>
+        </div>
+        <ol class="list">
+          <li><h3>Say what each piece on your screen is for.</h3></li>
+          <li><h3>Can't answer? Remove it.</h3></li>
+          <li><h3>Ask AI for a cleaner version, with a picture of an app you like.</h3></li>
+        </ol>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= 5. WORK TIME ================= -->
+  <article class="part" id="s2-work" data-num="5" data-min="20" data-nav="Work time">
+    <section class="panel" data-id="why" data-label="Why">
+      <div class="in">
+        <h2 class="display">Build <em>the one main thing.</em></h2>
+      </div>
+    </section>
+    <section class="panel" data-id="you-do" data-label="You do">
+      <div class="in split">
+        <div>
+          <span class="chip">You do</span>
+          <h2 class="h2">Teams build. <em>We help.</em></h2>
+        </div>
+        <ol class="list">
+          <li><h3>Pick the one thing your user most needs to do.</h3></li>
+          <li><h3>Build only that.</h3></li>
+          <li><h3>Get it ready to be tested.</h3></li>
+        </ol>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= 6. KNOW YOUR USER ================= -->
+  <article class="part" id="s2-users" data-num="6" data-min="15" data-nav="Know your user">
+    <section class="panel" data-id="why" data-label="Why">
+      <div class="in">
+        <h2 class="display">Watch someone <em>use it.</em></h2>
+      </div>
+    </section>
+    <section class="panel" data-id="we-show" data-label="We show">
+      <div class="in split">
+        <div>
+          <span class="chip show">We show</span>
+          <h2 class="h2">What we changed <em>in Visor.</em></h2>
+        </div>
+        <div class="frame" role="img" aria-label="Placeholder for the Visor before and after"><span class="label">Before / after</span></div>
+      </div>
+    </section>
+    <section class="panel" data-id="you-do" data-label="You do">
+      <div class="in split">
+        <div>
+          <span class="chip">You do</span>
+          <h2 class="h2">Swap and <em>stay quiet.</em></h2>
+        </div>
+        <ol class="list">
+          <li><h3>Teams swap projects.</h3></li>
+          <li><h3>The new user tries it with no explanation.</h3></li>
+          <li><h3>The builder writes down every place they get stuck.</h3></li>
+          <li><h3>Fix the biggest problem on the spot.</h3></li>
+        </ol>
+      </div>
+    </section>
+  </article>
+
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+
+<script src="/ai-workshop/workshop.js"></script>
+</body>
+</html>

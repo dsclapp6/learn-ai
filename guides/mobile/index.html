@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile apps · Guides · BUSI 371</title>
+<meta name="description" content="Build an iPhone and Android app with Expo and Claude Code, try it on your own phone with Expo Go, and see what the app stores need.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/guides/guides.css">
+<script src="/guides/guide.js" defer></script>
+</head>
+<body>
+<a class="back" href="/guides/" aria-label="Back to guides"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<header class="g-head navy blueprint">
+  <div class="g-wrap">
+    <p class="kicker">Guide · Expo</p>
+    <h1 class="title">Mobile apps</h1>
+    <p class="lede">Build an app for iPhone and Android with Expo, and try it on your own phone in minutes. Claude Code writes it; you test it.</p>
+  </div>
+</header>
+
+<main class="g-wrap g-body">
+
+  <section class="g-step" id="what">
+    <h2>What Expo is</h2>
+    <p>Expo is a free tool for making phone apps. You build one app and it runs on both iPhone and Android, like one recipe that works in two different ovens.</p>
+    <p><strong>Expo Go</strong> is a free app for your phone. It opens the app you&rsquo;re building, so you can try it long before it is in any store.</p>
+  </section>
+
+  <section class="g-step" id="setup">
+    <h2>Set it up</h2>
+    <ol>
+      <li>Install <strong>Expo Go</strong> from the App Store or Google Play.</li>
+      <li>Make a free account at <a href="https://expo.dev/signup" target="_blank" rel="noopener">expo.dev</a> and sign in to Expo Go with it.</li>
+      <li>In Claude Code, open an empty folder and ask: &ldquo;Create a new Expo app in this folder. First check that my computer has what Expo needs, and tell me what to install if it doesn&rsquo;t.&rdquo;</li>
+    </ol>
+    <p>Expo needs a free program called Node.js on your computer. If Claude says it is missing, download the LTS version from <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a> and install it like any other app.</p>
+  </section>
+
+  <section class="g-step" id="phone">
+    <h2>Open it on your phone</h2>
+    <ol>
+      <li>In Claude Code, click the <strong>Terminal</strong> button at the top of the session to open the terminal panel.</li>
+      <li>Ask Claude: &ldquo;What do I type in the terminal to sign in to Expo and start the app?&rdquo; Type what it tells you and press Enter.</li>
+      <li>A square barcode (QR code) appears. On iPhone, scan it with the Camera app; on Android, scan it from Expo Go. Your app opens on your phone.</li>
+    </ol>
+    <aside class="g-note"><span class="label">Won&rsquo;t open?</span><p>Your phone and computer must be on the same Wi-Fi. If campus Wi-Fi blocks it, ask Claude for the &ldquo;tunnel&rdquo; way to start the app: slower, but it gets through. On iPhone, the computer and Expo Go must be signed in to the same Expo account.</p></aside>
+  </section>
+
+  <section class="g-step" id="build">
+    <h2>Build your screens</h2>
+    <p>Keep the app running and describe what you want to Claude: &ldquo;Add a screen that lists my club&rsquo;s upcoming events, with a button to RSVP.&rdquo; Each time Claude saves a change, the app on your phone reloads by itself.</p>
+    <p>Add the Expo connector from <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a> so Claude can work with your Expo account too.</p>
+  </section>
+
+  <section class="g-step" id="ship">
+    <h2>Ship to the App Store and Google Play</h2>
+    <p>Expo Go is for building and testing. To publish, Expo&rsquo;s build service turns your project into a real app, which you upload to each store. Ask Claude to walk you through it step by step.</p>
+    <ul>
+      <li><strong>Apple:</strong> an Apple Developer Program membership, $99 USD a year.</li>
+      <li><strong>Google:</strong> a Google Play Developer account, a one-time $25 USD fee. Create the app in the Play Console before the first upload.</li>
+    </ul>
+    <p>You don&rsquo;t need a Mac to build or send in an iPhone app this way. Each store reviews your app before it goes public.</p>
+  </section>
+
+  <section class="g-ask navy blueprint">
+    <h2 class="label">Hand it to Claude</h2>
+    <dl>
+      <dt>Goal</dt><dd>Build a simple phone app with Expo that I can try on my phone today.</dd>
+      <dt>Context</dt><dd>I am a business student, not a developer. The app is for [who] to [do what]. I have Expo Go on my [iPhone or Android] and a free Expo account.</dd>
+      <dt>Constraints</dt><dd>Start from a fresh Expo app. Keep it to two or three screens. Explain in plain words what I need to type in the terminal, one line at a time, and wait for me after each one.</dd>
+      <dt>Examples</dt><dd>A home screen with this week&rsquo;s events and an RSVP button that saves my choice.</dd>
+      <dt>Iterate</dt><dd>After each change, tell me what to look for on my phone. When it works, make a save point and tell me what it would take to put it in the App Store and Google Play.</dd>
+    </dl>
+  </section>
+
+  <a class="g-next" href="/guides/"><span><span class="label">Next guide</span><br><b>All guides</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+  <footer class="g-src">
+    <h2 class="label">Sources</h2>
+    <ul>
+      <li><a href="https://docs.expo.dev/get-started/create-a-project/" target="_blank" rel="noopener">Expo: Create a project</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.expo.dev/get-started/set-up-your-environment/" target="_blank" rel="noopener">Expo: Set up your environment</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.expo.dev/get-started/start-developing/" target="_blank" rel="noopener">Expo: Start developing</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.expo.dev/build/setup/" target="_blank" rel="noopener">Expo: Create your first build</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.expo.dev/submit/ios/" target="_blank" rel="noopener">Expo: Submit to the Apple App Store with Expo Submit</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.expo.dev/submit/android/" target="_blank" rel="noopener">Expo: Submit to the Google Play Store with Expo Submit</a>, checked 2026-12-15</li>
+      <li><a href="https://developer.apple.com/support/enrollment/" target="_blank" rel="noopener">Apple Developer Program enrollment</a> (Apple), checked 2026-12-17</li>
+      <li><a href="https://claude.com/marketplace/connectors/expo" target="_blank" rel="noopener">Expo connector</a> (Claude), checked 2026-12-17</li>
+    </ul>
+  </footer>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

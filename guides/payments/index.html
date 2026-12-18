@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments · Guides · BUSI 371</title>
+<meta name="description" content="Take card payments with a Stripe Payment Link: make it in the Stripe Dashboard, test it, and have Claude put it on a button.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/guides/guides.css">
+<script src="/guides/guide.js" defer></script>
+</head>
+<body>
+<a class="back" href="/guides/" aria-label="Back to guides"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<header class="g-head navy blueprint">
+  <div class="g-wrap">
+    <p class="kicker">Guide · Stripe</p>
+    <h1 class="title">Payments</h1>
+    <p class="lede">Take card payments with a Stripe Payment Link: a checkout page Stripe runs for you. You make the link by clicking; Claude puts it on a button.</p>
+  </div>
+</header>
+
+<main class="g-wrap g-body">
+
+  <section class="g-step" id="what">
+    <h2>What it is</h2>
+    <p>Stripe is a company that takes card payments for you. A <strong>Payment Link</strong> is a web address that opens a checkout page Stripe runs. The customer types their card there, not on your site, so card numbers never touch your project.</p>
+    <p>Think of it as a cash register you can hand to anyone as a link. One link sells one thing: a product, a subscription or a pay-what-you-want donation.</p>
+  </section>
+
+  <section class="g-step" id="sandbox">
+    <h2>Start in a sandbox</h2>
+    <p>Create an account at <a href="https://dashboard.stripe.com/register" target="_blank" rel="noopener">stripe.com</a>. Before you take real money, work in a <strong>sandbox</strong>: a practice copy of your account where payments are pretend and no money moves. Open it from the account picker in the Dashboard, under <strong>Sandboxes</strong>.</p>
+    <p>Things you make in a sandbox stay there.</p>
+  </section>
+
+  <section class="g-step" id="link">
+    <h2>Make the link</h2>
+    <ol>
+      <li>In the Dashboard, open <strong>Payment Links</strong> and click <strong>+New</strong>.</li>
+      <li>Click <strong>+Add a new product</strong>, fill in the name and price, and click <strong>Add product</strong>.</li>
+      <li>Click <strong>After the payment</strong> to choose what the customer sees next: Stripe&rsquo;s thank-you message, or a page on your site.</li>
+      <li>Click <strong>Create link</strong>, then copy the link from the Payment Links page.</li>
+    </ol>
+  </section>
+
+  <section class="g-step" id="button">
+    <h2>Put it on your site</h2>
+    <p>Ask Claude Code: &ldquo;Add a &lsquo;Buy now&rsquo; button to my page that opens this link: [paste the link].&rdquo;</p>
+    <p>Then click it and pay with Stripe&rsquo;s test card: 4242 4242 4242 4242, any future date and any three digits. The payment shows up under <strong>Payments</strong> in the Dashboard.</p>
+    <aside class="g-note"><span class="label">Watch out</span><p>Anyone can type your thank-you page&rsquo;s address into a browser. Landing on it doesn&rsquo;t prove someone paid. Check Payments before you ship anything.</p></aside>
+  </section>
+
+  <section class="g-step" id="live">
+    <h2>Switch to real money</h2>
+    <ol>
+      <li>Verify your business in the Dashboard: business details, website and a support contact.</li>
+      <li>Leave the sandbox and make the product and link again in your live account. Sandbox items don&rsquo;t carry over.</li>
+      <li>Ask Claude to swap the link on your button for the live one, then make one small real purchase to check.</li>
+    </ol>
+  </section>
+
+  <section class="g-step" id="connector">
+    <h2>Let Claude look things up</h2>
+    <p>Add the Stripe connector from <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a> and Claude can work in your Stripe account when you ask, for example to check your recent payments.</p>
+  </section>
+
+  <section class="g-ask navy blueprint">
+    <h2 class="label">Hand it to Claude</h2>
+    <dl>
+      <dt>Goal</dt><dd>Let people pay for [product] on my site with a Stripe Payment Link.</dd>
+      <dt>Context</dt><dd>I am a business student, not a developer. My site is [describe it]. I made a Payment Link in a Stripe sandbox: [paste the link].</dd>
+      <dt>Constraints</dt><dd>Don&rsquo;t collect card details on my site. Use only the link. Make the button match my page&rsquo;s style. Don&rsquo;t treat a visit to the thank-you page as proof of payment.</dd>
+      <dt>Examples</dt><dd>A &ldquo;Buy the guide, $15&rdquo; button under the pricing section that opens Stripe&rsquo;s checkout.</dd>
+      <dt>Iterate</dt><dd>Preview it and check the button opens the link. Tell me how to test with the test card and where to see the payment. Then make a save point, and remind me what to change when I switch to real money.</dd>
+    </dl>
+  </section>
+
+  <a class="g-next" href="/guides/mobile/"><span><span class="label">Next guide</span><br><b>Mobile apps</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+  <footer class="g-src">
+    <h2 class="label">Sources</h2>
+    <ul>
+      <li><a href="https://docs.stripe.com/payment-links/create" target="_blank" rel="noopener">Stripe: Create a payment link</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.stripe.com/payment-links/share" target="_blank" rel="noopener">Stripe: Share a payment link</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.stripe.com/payment-links/post-payment" target="_blank" rel="noopener">Stripe: After a payment link payment</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.stripe.com/testing" target="_blank" rel="noopener">Stripe: Testing</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.stripe.com/sandboxes" target="_blank" rel="noopener">Stripe: Sandboxes</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.stripe.com/testing-use-cases" target="_blank" rel="noopener">Stripe: Testing use cases (sandbox and live mode)</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.stripe.com/get-started/account/activate" target="_blank" rel="noopener">Stripe: Set up your account</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.stripe.com/payments/checkout" target="_blank" rel="noopener">Stripe: Checkout</a>, checked 2026-12-15</li>
+      <li><a href="https://claude.com/marketplace/connectors/stripe" target="_blank" rel="noopener">Stripe connector</a> (Claude), checked 2026-12-17</li>
+    </ul>
+  </footer>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

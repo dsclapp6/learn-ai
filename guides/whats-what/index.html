@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&rsquo;s what · Guides · BUSI 371</title>
+<meta name="description" content="Every app and tool in the BUSI 371 guides, explained in plain words with everyday comparisons.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/guides/guides.css">
+<script src="/guides/guide.js" defer></script>
+</head>
+<body>
+<a class="back" href="/guides/" aria-label="Back to guides"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<header class="g-head navy blueprint">
+  <div class="g-wrap">
+    <p class="kicker">Guide · Start here</p>
+    <h1 class="title">What&rsquo;s <em>what</em></h1>
+    <p class="lede">Every app and tool in these guides, in plain words. Read this first, so you know what you are looking for in the others.</p>
+  </div>
+</header>
+
+<main class="g-wrap g-body">
+
+  <section class="g-step" id="ai">
+    <h2>The AI</h2>
+    <div class="g-pick">
+      <div><b>Claude</b><p>An AI you talk to by typing. You ask in plain words, and it answers, writes and plans with you. Think of a very fast assistant who has read almost everything.</p></div>
+      <div><b>Claude Code</b><p>Claude with hands. In a normal chat, Claude can only talk. Claude Code can open one folder on your computer and make, change and test the files in it. It asks before it changes anything. Think of a contractor you give the key to one room.</p></div>
+      <div><b>Connector</b><p>A cable between Claude and another app you use, like GitHub or Stripe. Once it is plugged in, Claude can look things up and do jobs in that app for you.</p></div>
+      <div><b>Prompt</b><p>The message you send to Claude. A clear prompt is like a clear work order: what you want, who it is for, and what &ldquo;done&rdquo; looks like.</p></div>
+    </div>
+  </section>
+
+  <section class="g-step" id="project">
+    <h2>Your project</h2>
+    <div class="g-pick">
+      <div><b>Website</b><p>A folder of files. Some hold the words and layout, others hold pictures and colors. Your web browser (Chrome, Safari) reads the files and draws the page. Claude writes the files for you.</p></div>
+      <div><b>Git</b><p>Save points for your project folder, like the save points in a video game. If something breaks, you go back to the last save that worked. Each save point is called a commit.</p></div>
+      <div><b>GitHub</b><p>A website that keeps a copy of your project folder and all its save points. Think of Google Drive, built for projects. One project on GitHub is called a repository, or repo.</p></div>
+      <div><b>SSH key</b><p>A pair of digital keys that proves to GitHub that your computer is really yours. One half is a padlock you hand to GitHub (the public key). The other half is the only key that opens it, and it never leaves your computer (the private key).</p></div>
+    </div>
+  </section>
+
+  <section class="g-step" id="online">
+    <h2>Putting it online</h2>
+    <div class="g-pick">
+      <div><b>Host: Vercel or Cloudflare</b><p>A company whose computers are always on and show your site to anyone who visits. Think of renting a shop window on a busy street. Your files go in the window. Both have free plans.</p></div>
+      <div><b>Domain</b><p>Your site&rsquo;s name, like yourname.com. It works like a street address. You rent it by the year.</p></div>
+      <div><b>Registrar</b><p>The shop you rent a domain from, like Cloudflare, Porkbun or Namecheap.</p></div>
+      <div><b>DNS</b><p>The internet&rsquo;s contact list. It matches your domain to the computers that hold your site, the way your phone matches a name to a number.</p></div>
+    </div>
+  </section>
+
+  <section class="g-step" id="remember">
+    <h2>Remembering things</h2>
+    <div class="g-pick">
+      <div><b>Database: Supabase</b><p>A place your app writes things down so they are still there tomorrow: signups, votes, orders. Think of a shared spreadsheet your app fills in by itself. Supabase is a company that gives you one, with a dashboard to look inside.</p></div>
+      <div><b>Sign-in</b><p>How your app knows who is who. A magic link is a sign-in link sent by email. It works like a hotel mailing you a room key, so nobody needs a password.</p></div>
+    </div>
+  </section>
+
+  <section class="g-step" id="powers">
+    <h2>Extra powers</h2>
+    <div class="g-pick">
+      <div><b>API</b><p>A way for one program to ask another for something. Think of a waiter: your app hands over an order, the kitchen (for example, Claude) cooks it, and the waiter brings back the answer.</p></div>
+      <div><b>API key</b><p>A secret password that lets your app use an API. Every use is charged to your account, so treat it like a credit card number.</p></div>
+      <div><b>Worker</b><p>A small helper that runs on your host instead of in the visitor&rsquo;s browser. Visitors can&rsquo;t see inside it, so it can hold secrets like an API key. Think of the kitchen behind the counter.</p></div>
+      <div><b>three.js</b><p>A free toolkit that lets a web page show moving 3D scenes. Think of a tiny film set: a stage, a camera, lights and actors.</p></div>
+      <div><b>Stripe</b><p>A company that takes card payments for you. A Payment Link is a checkout page Stripe runs: a cash register you can hand to anyone as a link.</p></div>
+      <div><b>Expo</b><p>A tool for making phone apps. You build one app and it runs on both iPhone and Android, like one recipe that works in two different ovens. Expo Go is a free phone app for trying yours out.</p></div>
+      <div><b>App Store and Google Play</b><p>The shops on every phone. To sell there, Apple charges $99 a year and Google charges $25 once.</p></div>
+    </div>
+  </section>
+
+  <section class="g-step" id="which">
+    <h2>Which guide do I need?</h2>
+    <ul>
+      <li>Talk to an AI: <a href="/guides/setup/">Set up Claude</a></li>
+      <li>Have the AI build the files: <a href="/guides/claude-code/">Claude Code</a></li>
+      <li>Keep save points and a copy online: <a href="/guides/git/">Git &amp; GitHub</a></li>
+      <li>Put your site on the internet: <a href="/guides/deploy/">Publishing</a></li>
+      <li>Use your own .com: <a href="/guides/domains/">Domains</a></li>
+      <li>Remember what people type: <a href="/guides/databases/">Databases</a></li>
+      <li>Add AI features to your app: <a href="/guides/ai-in-your-app/">APIs</a></li>
+      <li>Add moving 3D: <a href="/guides/threejs/">3D &amp; animation</a></li>
+      <li>Let people log in: <a href="/guides/sign-in/">Sign-in</a></li>
+      <li>Take money: <a href="/guides/payments/">Payments</a></li>
+      <li>Make a phone app: <a href="/guides/mobile/">Mobile apps</a></li>
+    </ul>
+  </section>
+
+  <section class="g-ask navy blueprint">
+    <h2 class="label">Hand it to Claude</h2>
+    <dl>
+      <dt>Goal</dt><dd>Tell me which of these tools my project needs, and why.</dd>
+      <dt>Context</dt><dd>I am a business student with no technical background. My project idea: [describe it in one or two sentences].</dd>
+      <dt>Constraints</dt><dd>Use plain words and no jargon. Only name tools from this list: Claude, Claude Code, GitHub, Vercel or Cloudflare, a domain, Supabase, the Claude API, three.js, Stripe, Expo. Keep it under 150 words.</dd>
+      <dt>Examples</dt><dd>&ldquo;You need GitHub to keep save points and Vercel to put the site online. You don&rsquo;t need a database, because nothing you show has to be saved.&rdquo;</dd>
+      <dt>Iterate</dt><dd>Then ask me which one I want to set up first, and walk me through it one step at a time.</dd>
+    </dl>
+  </section>
+
+  <a class="g-next" href="/guides/setup/"><span><span class="label">Next guide</span><br><b>Set up Claude</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+  <footer class="g-src">
+    <h2 class="label">Sources</h2>
+    <ul>
+      <li><a href="https://claude.com/docs/connectors/github" target="_blank" rel="noopener">GitHub integration</a> (Claude docs), checked 2026-12-17</li>
+      <li><a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">Get started with the desktop app</a> (Claude Code docs), checked 2026-12-17</li>
+      <li><a href="https://docs.github.com/en/get-started/learning-about-github/github-glossary" target="_blank" rel="noopener">GitHub glossary</a> (GitHub Docs), checked 2026-12-17</li>
+      <li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh" target="_blank" rel="noopener">About SSH</a> (GitHub Docs), checked 2026-12-17</li>
+      <li><a href="https://docs.stripe.com/payment-links/create" target="_blank" rel="noopener">Create a payment link</a> (Stripe Docs), checked 2026-12-17</li>
+      <li><a href="https://docs.expo.dev/get-started/set-up-your-environment/" target="_blank" rel="noopener">Set up your environment</a> (Expo docs), checked 2026-12-17</li>
+      <li><a href="https://developer.apple.com/support/enrollment/" target="_blank" rel="noopener">Apple Developer Program enrollment</a> (Apple), checked 2026-12-17</li>
+      <li><a href="https://docs.expo.dev/submit/android/" target="_blank" rel="noopener">Expo: Submit to the Google Play Store with Expo Submit</a>, checked 2026-12-15</li>
+    </ul>
+  </footer>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

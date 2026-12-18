@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources · BUSI 371</title>
+<meta name="description" content="Tools, student offers and references for building with AI in BUSI 371.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* links checked 2026-12-15, sources in /resources/SOURCES.md; logos in /assets/icons.svg */
+  .page { max-width: 1120px; margin: 0 auto; padding: 112px 56px 140px; }
+  .top { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin: 0 0 3.4rem; }
+  .groups { display: grid; gap: 3rem; }
+  .r-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { .r-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .group h2 {
+    margin: 0 0 1rem; padding-top: .8rem; border-top: 3px solid var(--hi);
+    font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4;
+    color: var(--ink);
+  }
+  .rule { margin: 6rem 0 0; padding-top: 2.6rem; border-top: 1px solid var(--line); }
+  .rule .label { margin: 0 0 2.6rem; }
+
+  .page > * { animation: appear .8s var(--ease) both; }
+  .page > :nth-child(2) { animation-delay: .12s; }
+  .page > :nth-child(3) { animation-delay: .24s; }
+
+  @media (max-width: 860px) {
+    .page { padding: 84px var(--pad-x) 110px; }
+    .top { margin-bottom: 2.6rem; }
+    .rule { margin-top: 4.5rem; }
+    .r-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<a class="back" href="/" aria-label="Back to home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<main class="page">
+  <div class="top">
+    <h1 class="title">Resources</h1>
+    <nav class="links" aria-label="Guides"><a href="/guides/">All guides</a></nav>
+  </div>
+
+  <div class="groups">
+    <section class="group">
+      <h2>AI</h2>
+      <div class="r-grid">
+        <a class="r-tile" href="https://claude.ai/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#claude"/></svg><span><b>Claude</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://chatgpt.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#openai"/></svg><span><b>ChatGPT</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://chatgpt.com/codex/students/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#codex"/></svg><span><b>Codex for students</b><small>$100 in credits</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://tss.rice.edu/ai-usage-guidelines" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#gemini"/></svg><span><b>Gemini at Rice</b><small>Free with your NetID</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://grok.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#grok"/></svg><span><b>Grok</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Prompting</h2>
+      <div class="r-grid">
+        <a class="r-tile" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#anthropic"/></svg><span><b>Claude prompting guide</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/whats-what/"><span class="label">Guide</span><b>What&rsquo;s what</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/setup/"><span class="label">Guide</span><b>Set up Claude</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Build</h2>
+      <div class="r-grid">
+        <a class="r-tile" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#claudecode"/></svg><span><b>Claude Code</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://x.ai/build" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#grok"/></svg><span><b>Grok Build</b><small>Formerly Cursor</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://education.github.com/pack" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg><span><b>GitHub Student Pack</b><small>Free GitHub Pro</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/claude-code/"><span class="label">Guide</span><b>Claude Code</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/git/"><span class="label">Guide</span><b>Git &amp; GitHub</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/ai-in-your-app/"><span class="label">Guide</span><b>APIs</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Host &amp; data</h2>
+      <div class="r-grid">
+        <a class="r-tile" href="https://www.cloudflare.com/students/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cloudflare"/></svg><span><b>Cloudflare for Students</b><small>Workers Paid free for a year</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://vercel.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#vercel"/></svg><span><b>Vercel</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://supabase.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#supabase"/></svg><span><b>Supabase</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/deploy/"><span class="label">Guide</span><b>Publishing</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/databases/"><span class="label">Guide</span><b>Databases</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/sign-in/"><span class="label">Guide</span><b>Sign-in</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Domains</h2>
+      <div class="r-grid">
+        <a class="r-tile" href="https://www.cloudflare.com/products/registrar/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#cloudflare"/></svg><span><b>Cloudflare Registrar</b><small>At cost</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://www.namecheap.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#namecheap"/></svg><span><b>Namecheap</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://porkbun.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#porkbun"/></svg><span><b>Porkbun</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://www.godaddy.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#godaddy"/></svg><span><b>GoDaddy</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://www.networksolutions.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#globe"/></svg><span><b>Network Solutions</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/domains/"><span class="label">Guide</span><b>Domains</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Mobile</h2>
+      <div class="r-grid">
+        <a class="r-tile" href="https://developer.apple.com/xcode/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#xcode"/></svg><span><b>Xcode</b><small>Mac only</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://expo.dev/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#expo"/></svg><span><b>Expo</b><small>iOS and Android</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/mobile/"><span class="label">Guide</span><b>Mobile apps</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Plugins</h2>
+      <div class="r-grid">
+        <a class="r-tile" href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg><span><b>ponytail</b><small>Agents write less code</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg><span><b>gstack</b><small>Garry Tan’s Claude Code skills</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </section>
+  </div>
+
+  <div class="rule">
+    <h2 class="label">AI suggested</h2>
+    <div class="groups">
+    <section class="group">
+      <h2>Design</h2>
+      <div class="r-grid">
+        <a class="r-tile" href="https://www.figma.com/education/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#figma"/></svg><span><b>Figma</b><small>Free for students</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://fonts.google.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#googlefonts"/></svg><span><b>Google Fonts</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://lucide.dev/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#lucide"/></svg><span><b>Lucide</b><small>Icons</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://tailwindcss.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#tailwind"/></svg><span><b>Tailwind CSS</b><small>Styling</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://ui.shadcn.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#shadcn"/></svg><span><b>shadcn/ui</b><small>Components</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://unsplash.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#unsplash"/></svg><span><b>Unsplash</b><small>Free photos</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>3D &amp; motion</h2>
+      <div class="r-grid">
+        <a class="r-tile" href="https://threejs.org/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#threejs"/></svg><span><b>three.js</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://gsap.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#gsap"/></svg><span><b>GSAP</b><small>Animation</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/threejs/"><span class="label">Guide</span><b>3D &amp; animation</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Launch</h2>
+      <div class="r-grid">
+        <a class="r-tile" href="https://desktop.github.com/download/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#github"/></svg><span><b>GitHub Desktop</b><small>Git without the terminal</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://stripe.com/payments/payment-links" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#stripe"/></svg><span><b>Stripe Payment Links</b><small>Take payments</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://posthog.com/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#posthog"/></svg><span><b>PostHog</b><small>Analytics</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile g-tile navy blueprint" href="/guides/payments/"><span class="label">Guide</span><b>Payments</b><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h8.5M7 2.5L10.5 6 7 9.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Learn</h2>
+      <div class="r-grid">
+        <a class="r-tile" href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#claudecode"/></svg><span><b>Claude Code best practices</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="r-tile" href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/assets/icons.svg#mdn"/></svg><span><b>MDN</b><small>HTML, CSS, JavaScript</small></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </section>
+    </div>
+  </div>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

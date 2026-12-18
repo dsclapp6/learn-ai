@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases · Guides · BUSI 371</title>
+<meta name="description" content="Let your app remember things with a Supabase database, set up by Claude through the Supabase connector, with access rules locked down.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/guides/guides.css">
+<script src="/guides/guide.js" defer></script>
+</head>
+<body>
+<a class="back" href="/guides/" aria-label="Back to guides"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<header class="g-head navy blueprint">
+  <div class="g-wrap">
+    <p class="kicker">Guide · Supabase</p>
+    <h1 class="title">Databases</h1>
+    <p class="lede">A database lets your app remember things, like signups, votes and orders, and share them between visitors. You&rsquo;ll use Supabase, and Claude does the setting up.</p>
+  </div>
+</header>
+
+<main class="g-wrap g-body">
+
+  <section class="g-step" id="what">
+    <h2>What it is</h2>
+    <p>Without a database, anything a visitor types disappears when they close the page. A database writes it down, so it is still there tomorrow and other visitors can see it.</p>
+    <p>Think of a shared spreadsheet that your app fills in by itself. Each tab is a <strong>table</strong>, like &ldquo;signups&rdquo;. Each line is a <strong>row</strong>, one signup. Each column heading is a <strong>column</strong>, like name or email.</p>
+    <p>Supabase is a company that runs databases for you, with a dashboard where you can look inside. It has a free plan.</p>
+  </section>
+
+  <section class="g-step" id="setup">
+    <h2>Set it up</h2>
+    <ol>
+      <li>Sign up at <a href="https://supabase.com/" target="_blank" rel="noopener">supabase.com</a>. Signing up with your GitHub account is fine.</li>
+      <li>In the Supabase dashboard, create a new project. Give it a name and a database password (save it in your password manager), pick the region closest to you and wait until the project is ready.</li>
+      <li>In Claude, add the Supabase connector from <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a>. Sign in to Supabase when it asks, and allow access.</li>
+    </ol>
+  </section>
+
+  <section class="g-step" id="build">
+    <h2>Build it with Claude Code</h2>
+    <p>Open your project folder in Claude Code and describe what your app needs to remember. For example: &ldquo;Using the Supabase connector, add a signups table to my project with name and email. Then add a signup form to my page that saves to it.&rdquo;</p>
+    <p>Claude creates the table, connects your page to it and tells you what it did. Ask it to explain anything in plain words.</p>
+  </section>
+
+  <section class="g-step" id="lock">
+    <h2>Lock it down</h2>
+    <p>Your web page talks to Supabase with a key anyone can see. That is fine, as long as every table has rules for who may read and change what. Supabase calls these rules <strong>Row Level Security</strong>.</p>
+    <p>Without them, anyone with the key can read or erase your whole table. Ask Claude: &ldquo;Turn on Row Level Security for every table, and explain each rule in plain words.&rdquo;</p>
+    <aside class="g-note"><span class="label">Watch out</span><p>Supabase gives you two kinds of key. The publishable key is fine in your page. The secret key must never go in your page or on GitHub. If Claude ever puts it there, stop and ask why.</p></aside>
+  </section>
+
+  <section class="g-step" id="use">
+    <h2>Look inside</h2>
+    <p>Open your project in Supabase and click <strong>Table Editor</strong>. You see every row your app saved, like a spreadsheet, and you can fix a typo there by hand.</p>
+    <p>Or ask Claude: &ldquo;Show me the ten newest signups.&rdquo; It looks them up through the connector.</p>
+    <p>Cloudflare also has a database, called D1. If your site is on Cloudflare and you want everything in one account, ask Claude whether D1 fits your project.</p>
+  </section>
+
+  <section class="g-ask navy blueprint">
+    <h2 class="label">Hand it to Claude</h2>
+    <dl>
+      <dt>Goal</dt><dd>Make my app remember what people add, using Supabase.</dd>
+      <dt>Context</dt><dd>I am a business student, not a developer. My app is [describe it]. It needs to remember [what: signups, votes, orders]. I created a Supabase project called [name] and added the Supabase connector.</dd>
+      <dt>Constraints</dt><dd>Use only the publishable key in my page. Turn on Row Level Security for every table, and only allow what the app needs: for example, visitors may add a signup but not read other people&rsquo;s emails. Explain every rule in plain words.</dd>
+      <dt>Examples</dt><dd>I type my name and email in the form, click Sign up, and a new row shows up in the Table Editor.</dd>
+      <dt>Iterate</dt><dd>Test it yourself first: add a row through the page and check it arrived. Then tell me how to check it in the Table Editor, and make a save point.</dd>
+    </dl>
+  </section>
+
+  <a class="g-next" href="/guides/ai-in-your-app/"><span><span class="label">Next guide</span><br><b>APIs</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+  <footer class="g-src">
+    <h2 class="label">Sources</h2>
+    <ul>
+      <li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener">Supabase: Row Level Security</a>, checked 2026-12-15</li>
+      <li><a href="https://supabase.com/docs/guides/api/securing-your-api" target="_blank" rel="noopener">Supabase: Securing your API</a>, checked 2026-12-15</li>
+      <li><a href="https://supabase.com/docs/guides/getting-started/api-keys" target="_blank" rel="noopener">Supabase: API keys</a>, checked 2026-12-15</li>
+      <li><a href="https://developers.cloudflare.com/d1/get-started/" target="_blank" rel="noopener">Cloudflare D1: Getting started</a>, checked 2026-12-15</li>
+      <li><a href="https://claude.com/marketplace/connectors/supabase" target="_blank" rel="noopener">Supabase connector</a> (Claude), checked 2026-12-17</li>
+    </ul>
+  </footer>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

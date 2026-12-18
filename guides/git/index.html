@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git & GitHub · Guides · BUSI 371</title>
+<meta name="description" content="Save points for your project and a copy on GitHub: make an account, connect GitHub to Claude, add an SSH key and let Claude Code do the saving.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/guides/guides.css">
+<script src="/guides/guide.js" defer></script>
+</head>
+<body>
+<a class="back" href="/guides/" aria-label="Back to guides"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<header class="g-head navy blueprint">
+  <div class="g-wrap">
+    <p class="kicker">Guide · Git · GitHub</p>
+    <h1 class="title">Git &amp; <em>GitHub</em></h1>
+    <p class="lede">Save points for your project, and a safe copy of it online. Claude does the saving. You connect the accounts once.</p>
+  </div>
+</header>
+
+<main class="g-wrap g-body">
+
+  <section class="g-step" id="what">
+    <h2>What it is</h2>
+    <p><strong>Git</strong> gives your project folder save points, like a video game. Each save point (called a commit) remembers exactly how every file looked at that moment. If Claude breaks something, you go back to the last one that worked.</p>
+    <p><strong>GitHub</strong> is a website that keeps a copy of your folder and all its save points. Think of Google Drive, built for projects. One project there is called a repository, or repo. Sending your newest save points up to GitHub is called pushing.</p>
+    <p>You need GitHub to put your site online: the hosts in <a href="/guides/deploy/">Publishing</a> take your site straight from it.</p>
+  </section>
+
+  <section class="g-step" id="account">
+    <h2>Make a GitHub account</h2>
+    <p>Go to <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> and sign up with your Rice email. GitHub asks you to confirm your email address.</p>
+    <p>With a Rice email you can also apply for the <a href="https://education.github.com/pack" target="_blank" rel="noopener">GitHub Student Developer Pack</a>, which includes GitHub Pro for free.</p>
+  </section>
+
+  <section class="g-step" id="connector">
+    <h2>Let chat Claude read your projects</h2>
+    <p>This connector lets Claude read the projects you keep on GitHub, so you can ask questions about them in any chat. It reads; it doesn&rsquo;t change anything.</p>
+    <ol>
+      <li>Open the <a href="https://claude.ai/customize/connectors/integration-github" target="_blank" rel="noopener">GitHub connector page</a> in Claude and click <strong>Connect</strong>.</li>
+      <li>Sign in to GitHub and allow access.</li>
+      <li>In a chat, click <strong>+</strong> under the message box, then <strong>Add from GitHub</strong>, and pick a repository.</li>
+    </ol>
+  </section>
+
+  <section class="g-step" id="ssh">
+    <h2>Let Claude Code send work to GitHub</h2>
+    <p>Claude Code needs a way to prove to GitHub that your computer is yours. That is what an SSH key does. It comes in two halves: a padlock (the public key) that you give to GitHub, and the only key that opens it (the private key), which stays on your computer.</p>
+    <ol>
+      <li>In Claude Code, ask: &ldquo;Make me an SSH key for GitHub and show me the public key so I can copy it.&rdquo;</li>
+      <li>Copy the public key Claude shows you. It is one long line of letters and numbers.</li>
+      <li>On github.com, click your profile picture in the top right corner, then <strong>Settings</strong>.</li>
+      <li>In the sidebar, under <strong>Access</strong>, click <strong>SSH and GPG keys</strong>, then <strong>New SSH key</strong>.</li>
+      <li>Under <strong>Title</strong>, type a name for your laptop. Paste the public key into <strong>Key</strong> and click <strong>Add SSH key</strong>. GitHub may ask for your password.</li>
+      <li>Back in Claude Code, say: &ldquo;I added the key to GitHub. Check that it works.&rdquo;</li>
+    </ol>
+    <aside class="g-note"><span class="label">Watch out</span><p>Only ever paste the public key. Nobody needs your private key, including GitHub and Claude.</p></aside>
+  </section>
+
+  <section class="g-step" id="repo">
+    <h2>Put your project on GitHub</h2>
+    <ol>
+      <li>On github.com, click <strong>+</strong> in the top right corner, then <strong>New repository</strong>.</li>
+      <li>Type a name, choose <strong>Private</strong>, and click <strong>Create repository</strong>. Leave the other options alone.</li>
+      <li>Copy the page&rsquo;s address and tell Claude Code: &ldquo;Connect this folder to [paste the address] and upload it.&rdquo;</li>
+    </ol>
+  </section>
+
+  <section class="g-step" id="use">
+    <h2>Use it every day</h2>
+    <p>Ask in plain words:</p>
+    <ul>
+      <li>&ldquo;Make a save point called &lsquo;add pricing section&rsquo;.&rdquo;</li>
+      <li>&ldquo;Upload my latest save points to GitHub.&rdquo;</li>
+      <li>&ldquo;What changed since my last save point?&rdquo;</li>
+      <li>&ldquo;Go back to the last save point where the menu worked.&rdquo;</li>
+    </ul>
+    <p>Prefer buttons? <a href="https://desktop.github.com/" target="_blank" rel="noopener">GitHub Desktop</a> is a free app that does the same saving and uploading by clicking, and signs in with your GitHub account.</p>
+  </section>
+
+  <section class="g-step" id="secrets">
+    <h2>Keep secrets out</h2>
+    <p>Some files hold passwords for other services, called API keys. They must never go to GitHub, even in a private repository.</p>
+    <p>Tell Claude once: &ldquo;Make sure files with keys or passwords are never saved to Git.&rdquo; It adds them to a list of files Git ignores.</p>
+    <h3>If a key was uploaded</h3>
+    <ol>
+      <li>Treat it as stolen. Go to the service that gave it to you, delete the key and make a new one.</li>
+      <li>Give the new key to Claude the safe way the service&rsquo;s guide describes, and check that it is on the ignore list.</li>
+      <li>Check that service&rsquo;s usage page for anything you didn&rsquo;t do.</li>
+    </ol>
+    <aside class="g-note"><span class="label">Watch out</span><p>Deleting the file afterwards doesn&rsquo;t help. Every earlier save point still holds the key. Replacing the key is what protects you.</p></aside>
+  </section>
+
+  <section class="g-ask navy blueprint">
+    <h2 class="label">Hand it to Claude</h2>
+    <dl>
+      <dt>Goal</dt><dd>Set up save points for this project and put it on GitHub safely.</dd>
+      <dt>Context</dt><dd>I am a business student, not a developer. The project is [describe it]. I have a GitHub account and I added the SSH key you made. My empty GitHub repository is [paste its address].</dd>
+      <dt>Constraints</dt><dd>Before the first save point, make sure files with keys or passwords are never saved. Show me the list of files you will save and wait for my OK. Never show me or print my keys.</dd>
+      <dt>Examples</dt><dd>Short save point names that say what changed, like &ldquo;Add pricing section&rdquo; or &ldquo;Fix phone menu&rdquo;.</dd>
+      <dt>Iterate</dt><dd>After the first upload, tell me where to look on github.com to see it. From then on, when I say &ldquo;save this&rdquo;, make a save point and upload it.</dd>
+    </dl>
+  </section>
+
+  <a class="g-next" href="/guides/deploy/"><span><span class="label">Next guide</span><br><b>Publishing</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+  <footer class="g-src">
+    <h2 class="label">Sources</h2>
+    <ul>
+      <li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account" target="_blank" rel="noopener">Adding a new SSH key to your GitHub account</a> (GitHub Docs), checked 2026-12-17</li>
+      <li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener">Creating a new repository</a> (GitHub Docs), checked 2026-12-17</li>
+      <li><a href="https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github" target="_blank" rel="noopener">Creating an account on GitHub</a> (GitHub Docs), checked 2026-12-17</li>
+      <li><a href="https://claude.com/docs/connectors/github" target="_blank" rel="noopener">GitHub integration</a> (Claude docs), checked 2026-12-17</li>
+      <li><a href="https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop" target="_blank" rel="noopener">GitHub Docs: Creating your first repository using GitHub Desktop</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.github.com/en/get-started/learning-about-github/github-glossary" target="_blank" rel="noopener">GitHub Docs: GitHub glossary</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.github.com/en/get-started/using-git/about-git" target="_blank" rel="noopener">GitHub Docs: About Git</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.github.com/en/get-started/git-basics/ignoring-files" target="_blank" rel="noopener">GitHub Docs: Ignoring files</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.github.com/en/get-started/learning-to-code/storing-your-secrets-safely" target="_blank" rel="noopener">GitHub Docs: Storing your secrets safely</a>, checked 2026-12-15</li>
+      <li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener">GitHub Docs: Removing sensitive data from a repository</a>, checked 2026-12-15</li>
+    </ul>
+  </footer>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publishing · Guides · BUSI 371</title>
+<meta name="description" content="Put your site online with Vercel or Cloudflare straight from GitHub, so every upload updates it, then add your own domain.">
+<meta name="theme-color" content="#00205B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/guides/guides.css">
+<script src="/guides/guide.js" defer></script>
+</head>
+<body>
+<a class="back" href="/guides/" aria-label="Back to guides"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+<header class="g-head navy blueprint">
+  <div class="g-wrap">
+    <p class="kicker">Guide · Vercel · Cloudflare</p>
+    <h1 class="title">Publishing</h1>
+    <p class="lede">Put your site on the internet with a free host. Connect it to GitHub once, and every time Claude uploads new save points, the site updates itself.</p>
+  </div>
+</header>
+
+<main class="g-wrap g-body">
+
+  <section class="g-step" id="what">
+    <h2>What it is</h2>
+    <p>A host is a company whose computers are always on and show your site to anyone who visits. Think of renting a shop window on a busy street: your files go in the window, and anyone walking by can see them.</p>
+    <p>You show the host your GitHub repository once. From then on, the host watches it and puts up the new version whenever Claude uploads something.</p>
+    <div class="g-pick">
+      <div><b>Vercel</b><p>The fewest steps. Start here if you&rsquo;re not sure.</p></div>
+      <div><b>Cloudflare</b><p>Pick it if you buy your domain from Cloudflare or plan to add an AI feature, so everything sits in one account.</p></div>
+    </div>
+  </section>
+
+  <section class="g-step" id="before">
+    <h2>Before you start</h2>
+    <p>Your project must be on GitHub. If it isn&rsquo;t yet, follow <a href="/guides/git/">Git &amp; GitHub</a> first.</p>
+  </section>
+
+  <section class="g-step" id="vercel">
+    <h2>Publish on Vercel</h2>
+    <ol>
+      <li>Go to <a href="https://vercel.com/new" target="_blank" rel="noopener">vercel.com/new</a>, sign up and connect your GitHub account.</li>
+      <li>Pick your repository from the list.</li>
+      <li>Leave the settings as Vercel fills them in. For a plain website, it picks <strong>Other</strong> under Framework Preset.</li>
+      <li>Click <strong>Deploy</strong>. In a minute, your site is live at an address ending in vercel.app.</li>
+    </ol>
+  </section>
+
+  <section class="g-step" id="cloudflare">
+    <h2>Or publish on Cloudflare</h2>
+    <ol>
+      <li>Ask Claude Code: &ldquo;Get this project ready to publish on Cloudflare Workers as a plain website. Keep private files off the site. Then make a save point and upload it.&rdquo;</li>
+      <li>In the <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare dashboard</a>, go to <strong>Workers &amp; Pages</strong>, click <strong>Create application</strong>, then <strong>GitHub</strong>.</li>
+      <li>The first time, GitHub asks which repositories Cloudflare may see. Choosing just this one is fine.</li>
+      <li>Pick your repository. Leave the build settings as they are and click <strong>Save and Deploy</strong>. Your site is live at an address ending in workers.dev.</li>
+    </ol>
+    <aside class="g-note"><span class="label">Watch out</span><p>The name you give the site in Cloudflare must match the name Claude used when it got the project ready. If the publish fails, ask Claude to check the two names.</p></aside>
+  </section>
+
+  <section class="g-step" id="update">
+    <h2>Update your site</h2>
+    <p>Ask Claude to make a save point and upload it. The host notices and puts the new version online within a minute or two. Nothing else to click.</p>
+    <p>If an update breaks the site, ask Claude to go back to the last save point that worked and upload again.</p>
+  </section>
+
+  <section class="g-step" id="connector">
+    <h2>Let Claude check on it</h2>
+    <p>Add the Vercel or Cloudflare connector from <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a>. Then you can ask Claude things like &ldquo;Why did my last publish fail?&rdquo; and it looks for you.</p>
+  </section>
+
+  <section class="g-step" id="domain">
+    <h2>Use your own domain</h2>
+    <p>Need a domain first? See <a href="/guides/domains/">Domains</a>.</p>
+    <ul>
+      <li><strong>Vercel:</strong> open your project, then <strong>Settings › Domains</strong>. Click <strong>Add Existing</strong> and type your domain. Vercel shows a few settings to copy into your domain&rsquo;s DNS, the contact list from the Domains guide.</li>
+      <li><strong>Cloudflare:</strong> open your site in <strong>Workers &amp; Pages</strong>, then <strong>Settings › Domains &amp; Routes › Add › Custom Domain</strong>. If you bought the domain from Cloudflare, it fills in the DNS for you.</li>
+    </ul>
+    <p>Stuck on the DNS part? Paste what the host shows you into a chat and ask Claude to walk you through it for your registrar. Both hosts set up the padlock in the address bar (HTTPS) for free.</p>
+  </section>
+
+  <section class="g-ask navy blueprint">
+    <h2 class="label">Hand it to Claude</h2>
+    <dl>
+      <dt>Goal</dt><dd>Get my site online and update it every time I save.</dd>
+      <dt>Context</dt><dd>I am a business student, not a developer. My project is on GitHub at [paste the address]. I want to publish it on [Vercel or Cloudflare].</dd>
+      <dt>Constraints</dt><dd>Tell me which buttons to click in the host&rsquo;s dashboard, one step at a time, and wait for me after each one. Make any changes to my project yourself, then make a save point and upload it. Keep private files off the site.</dd>
+      <dt>Examples</dt><dd>When it works, I can open an address like my-site.vercel.app on my phone and see the same page I see on my laptop.</dd>
+      <dt>Iterate</dt><dd>Open the live site and check that every page and link loads. Tell me the address, and what to do if a future update breaks something.</dd>
+    </dl>
+  </section>
+
+  <a class="g-next" href="/guides/domains/"><span><span class="label">Next guide</span><br><b>Domains</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11.5M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+  <footer class="g-src">
+    <h2 class="label">Sources</h2>
+    <ul>
+      <li><a href="https://developers.cloudflare.com/workers/static-assets/get-started/" target="_blank" rel="noopener">Workers Static Assets: Get started</a>, checked 2026-12-15</li>
+      <li><a href="https://developers.cloudflare.com/workers/ci-cd/builds/" target="_blank" rel="noopener">Workers Builds</a>, checked 2026-12-15</li>
+      <li><a href="https://developers.cloudflare.com/workers/ci-cd/builds/configuration/" target="_blank" rel="noopener">Workers Builds: Configuration</a>, checked 2026-12-15</li>
+      <li><a href="https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/" target="_blank" rel="noopener">Workers Builds: Build branches</a>, checked 2026-12-15</li>
+      <li><a href="https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/" target="_blank" rel="noopener">Workers Builds: GitHub integration</a>, checked 2026-12-15</li>
+      <li><a href="https://developers.cloudflare.com/workers/configuration/routing/custom-domains/" target="_blank" rel="noopener">Custom Domains</a>, checked 2026-12-15</li>
+      <li><a href="https://vercel.com/docs/getting-started-with-vercel" target="_blank" rel="noopener">Vercel: Getting started (Deploy from the dashboard)</a>, checked 2026-12-15</li>
+      <li><a href="https://vercel.com/docs/git" target="_blank" rel="noopener">Vercel: Deploying Git repositories</a>, checked 2026-12-15</li>
+      <li><a href="https://vercel.com/docs/deployments/configure-a-build" target="_blank" rel="noopener">Vercel: Configuring a build (Framework Preset)</a>, checked 2026-12-15</li>
+      <li><a href="https://vercel.com/docs/domains/working-with-domains/add-a-domain" target="_blank" rel="noopener">Vercel: Adding a custom domain</a>, checked 2026-12-15</li>
+      <li><a href="https://vercel.com/docs/domains/working-with-ssl" target="_blank" rel="noopener">Vercel: SSL certificates</a>, checked 2026-12-15</li>
+      <li><a href="https://claude.com/docs/connectors/directory" target="_blank" rel="noopener">Connectors directory</a> (Claude docs), checked 2026-12-17</li>
+    </ul>
+  </footer>
+</main>
+
+<button class="mode" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>
+</button>
+</body>
+</html>

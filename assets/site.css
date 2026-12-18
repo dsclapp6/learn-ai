@@ -1,0 +1,165 @@
+/* BUSI 371 — shared styles for the main site (not the demos).
+   Rice colours, from the Rice Athletics brand guide (2026-27): Navy #00205B, Houston Blue #6AB3E3, Gray #C1C6C8.
+   Type: Instrument Serif for headlines, Geist Mono for labels and numbers, the system sans for everything else.
+   The flair is a quiet blueprint: navy title slides with faint construction lines and + marks. */
+
+@font-face { font-family: "Instrument Serif"; src: url(/assets/fonts/instrument-serif.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url(/assets/fonts/instrument-serif-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(/assets/fonts/geist-mono.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  --navy: #00205B; --houston: #6AB3E3; --gray: #C1C6C8;
+  --bg: #fff; --ink: var(--navy); --text: #2b3651; --soft: #3c4864; --mute: #6b7591;
+  --line: #dfe3e8; --big: #f3f5f8;
+  --accent: var(--navy); --hi: var(--houston); --em: var(--navy); --on-accent: #fff;
+  --grid: color-mix(in srgb, var(--navy) 7%, transparent);
+  --snap: cubic-bezier(.16, 1, .3, 1);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --edge: 44px;
+  --pad-x: 180px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+:root[data-mode="dark"] {
+  --bg: #061229; --ink: #fff; --text: var(--gray); --soft: #d3d8dc; --mute: #8190b0;
+  --line: #1a2b4f; --big: #0b1b3c;
+  --accent: var(--houston); --hi: var(--houston); --em: var(--houston); --on-accent: var(--navy);
+  --grid: color-mix(in srgb, var(--houston) 9%, transparent);
+  color-scheme: dark;
+}
+/* navy surfaces look the same in both modes */
+.navy {
+  --bg: var(--navy); --ink: #fff; --text: var(--gray); --soft: #dfe3e6; --mute: #93a6cc;
+  --line: rgb(255 255 255 / .16); --big: rgb(255 255 255 / .06);
+  --accent: var(--houston); --em: var(--houston); --on-accent: var(--navy);
+  --grid: rgb(106 179 227 / .13);
+  background-color: var(--bg); color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); }
+body {
+  color: var(--ink); font-family: var(--font);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  transition: background-color .35s, color .35s;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--hi); outline-offset: 4px; }
+::selection { background: var(--houston); color: var(--navy); }
+button { font: inherit; color: inherit; }
+
+/* ---------- blueprint: a faint grid with + marks where the lines cross ---------- */
+.blueprint {
+  --cell: clamp(56px, 7vw, 96px);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: center center;
+}
+.plus { position: absolute; width: 13px; height: 13px; pointer-events: none; color: var(--hi); }
+.plus::before, .plus::after { content: ""; position: absolute; background: currentColor; }
+.plus::before { left: 6px; top: 0; width: 1px; height: 13px; }
+.plus::after { top: 6px; left: 0; width: 13px; height: 1px; }
+
+/* ---------- corner controls: back (top left), light/dark (bottom right) ---------- */
+.back, .mode {
+  position: fixed; z-index: 40;
+  display: grid; place-items: center;
+  width: 34px; height: 34px; margin: 0; padding: 0;
+  border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  transition: color .35s;
+}
+.back { top: 28px; left: var(--edge); }
+.mode { bottom: 28px; right: var(--edge); }
+.back svg, .mode svg { width: 18px; height: 18px; display: block; }
+.back svg { transition: translate .45s var(--snap); }
+.back:hover svg { translate: -3px 0; }
+.mode svg { transition: rotate .5s var(--snap); }
+.mode:hover svg { rotate: 20deg; }
+[data-mode="dark"] .mode svg { rotate: 180deg; }
+[data-mode="dark"] .mode:hover svg { rotate: 200deg; }
+
+/* ---------- type ---------- */
+.label, .chip, .kicker {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4;
+}
+.label { color: var(--mute); }
+/* "We show" / "You do": a small square, then the words */
+.chip { display: inline-flex; align-items: center; gap: .7em; margin: 0 0 1.6rem; color: var(--ink); }
+.chip::before { content: ""; width: 7px; height: 7px; background: var(--hi); }
+.chip.show::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--hi); }
+.title { margin: 0; font-family: var(--serif); font-size: clamp(3rem, 6.4vw, 5.4rem); font-weight: 400; letter-spacing: -.015em; line-height: 1; }
+.h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4.8rem); font-weight: 400; line-height: 1.02; letter-spacing: -.015em; text-wrap: balance; }
+.h2 em, .title em, .display em { font-style: italic; color: var(--em); }
+.body { margin: 0 0 1.05rem; font-size: 1.05rem; line-height: 1.65; color: var(--text); }
+
+/* text links: Houston Blue underline */
+.links { display: flex; flex-wrap: wrap; gap: 1.8rem; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.links a, a.link { color: var(--ink); border-bottom: 2px solid var(--hi); padding-bottom: 3px; transition: color .25s, border-color .25s; }
+.links a:hover, a.link:hover { color: var(--accent); border-color: var(--ink); }
+
+/* numbered list with hairlines */
+.list { margin: 0; padding: 0; list-style: none; counter-reset: n; border-top: 1px solid var(--line); }
+.list > li {
+  counter-increment: n;
+  display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); align-items: baseline;
+  padding: 1.15rem 0; border-bottom: 1px solid var(--line);
+}
+.list > li::before {
+  content: counter(n, decimal-leading-zero);
+  font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; color: var(--mute);
+}
+.list h3 { margin: 0; font-size: 1.08rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.4; }
+.list p { grid-column: 2; margin: .3rem 0 0; font-size: .9rem; line-height: 1.6; color: var(--mute); }
+
+/* ---------- tiles: one per resource or guide (Resources, Guides) ---------- */
+.r-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); gap: 10px; }
+.r-tile {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1.4rem;
+  min-height: 124px; padding: 17px 17px 15px;
+  border: 1px solid var(--line); background-color: var(--bg); color: var(--ink);
+  transition: border-color .3s, background-color .3s, translate .45s var(--snap);
+}
+.r-tile .i { width: 24px; height: 24px; display: block; fill: currentColor; }
+.r-tile b { display: block; font-size: .96rem; font-weight: 500; letter-spacing: -.005em; line-height: 1.3; }
+.r-tile small { display: block; margin-top: .28rem; font-size: .8rem; line-height: 1.4; color: var(--mute); }
+.r-tile .go { position: absolute; top: 16px; right: 15px; width: 12px; height: 12px; color: var(--mute); opacity: 0; transition: opacity .3s, translate .45s var(--snap); }
+.r-tile:hover, .r-tile:focus-visible { border-color: var(--ink); background-color: var(--big); translate: 0 -2px; outline: none; }
+.r-tile:hover .go, .r-tile:focus-visible .go { opacity: 1; translate: 2px -2px; }
+/* a guide we wrote: navy, with the blueprint grid */
+.g-tile { --cell: 22px; border-color: var(--navy); }
+.g-tile .label { color: var(--hi); }
+.g-tile b { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; letter-spacing: -.01em; line-height: 1.02; }
+.g-tile .go { color: var(--hi); opacity: 1; }
+.g-tile:hover, .g-tile:focus-visible { background-color: var(--navy); border-color: var(--hi); }
+
+/* ---------- entrances ---------- */
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade { to { opacity: 1; } }
+
+/* ---------- moving between pages: deeper zooms in, back zooms out ---------- */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .55s; animation-timing-function: var(--snap); }
+  ::view-transition-old(root) { animation-name: z-deep-old; }
+  ::view-transition-new(root) { animation-name: z-deep-new; }
+  html:active-view-transition-type(up)::view-transition-old(root) { animation-name: z-up-old; }
+  html:active-view-transition-type(up)::view-transition-new(root) { animation-name: z-up-new; }
+}
+/* going deeper: the old page grows past you and fades, the new one rises up from just behind */
+@keyframes z-deep-old { to { opacity: 0; scale: 1.06; } }
+@keyframes z-deep-new { from { opacity: 0; scale: .96; } }
+/* going back up: the reverse */
+@keyframes z-up-old { to { opacity: 0; scale: .96; } }
+@keyframes z-up-new { from { opacity: 0; scale: 1.06; } }
+
+@media (max-width: 860px) {
+  :root { --edge: 16px; --pad-x: 22px; }
+  .back { top: 16px; }
+  .mode { bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

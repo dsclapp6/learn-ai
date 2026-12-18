@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tally: a small working budgeting app that runs entirely in your browser.">
+<title>Tally · Monthly spending</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6f5e'/%3E%3Cpath d='M9 22V14M16 22V9M23 22v-5' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="demo-back" href="/demos/" aria-label="Back to demos"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true"></span>Tally</div>
+  <nav class="month" aria-label="Month">
+    <button type="button" class="icon-btn" id="prev" aria-label="Previous month">&#8249;</button>
+    <h1 id="month-label" aria-live="polite"></h1>
+    <button type="button" class="icon-btn" id="next" aria-label="Next month">&#8250;</button>
+  </nav>
+  <button type="button" class="ghost" id="reset">Reset sample data</button>
+</header>
+<main class="app">
+  <section class="col-main">
+    <form class="card add" id="add-form" novalidate>
+      <h2>Add expense</h2>
+      <div class="fields">
+        <label class="f f-desc"><span>Description</span><input id="desc" name="desc" type="text" autocomplete="off" required placeholder="e.g. Groceries"></label>
+        <label class="f f-amt"><span>Amount</span><input id="amount" name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="0.00"></label>
+        <label class="f"><span>Category</span><select id="cat" name="cat"></select></label>
+        <label class="f"><span>Date</span><input id="date" name="date" type="date" required></label>
+        <button type="submit" class="primary">Add</button>
+      </div>
+    </form>
+    <section class="card list" aria-labelledby="list-h">
+      <div class="card-head"><h2 id="list-h">Entries</h2><span class="count num" id="count"></span></div>
+      <ul id="entries"></ul>
+      <p class="empty" id="empty" hidden>No expenses this month yet.</p>
+    </section>
+  </section>
+  <aside class="col-side">
+    <section class="card summary" aria-labelledby="sum-h">
+      <h2 id="sum-h">Spent this month</h2>
+      <div class="big num" id="total"></div>
+      <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter"></div></div>
+      <div class="budget-row">
+        <span class="num" id="remaining"></span>
+        <label class="budget"><span>Budget</span><input id="budget" type="number" min="0" step="10" inputmode="decimal" aria-label="Monthly budget"></label>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="cat-h">
+      <h2 id="cat-h">By category</h2>
+      <svg id="chart" role="img" aria-label="Spending by category"></svg>
+    </section>
+    <section class="card" aria-labelledby="top-h">
+      <h2 id="top-h">Biggest expenses</h2>
+      <ol id="top"></ol>
+    </section>
+  </aside>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
